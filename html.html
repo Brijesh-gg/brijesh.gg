@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTML — Brijesh Gurung ePortfolio</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+/* DOM Tree visualizer */
+.dom-tree {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.4rem 1.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 2;
+  margin: 1.2rem 0;
+}
+.dom-tree .dn { color: var(--accent); }
+.dom-tree .da { color: #ffcb6b; font-size: 0.72rem; }
+.dom-tree .dt { color: var(--ink2); }
+.dom-tree .di { display: inline-block; width: 16px; }
+
+/* Live HTML editor */
+.editor-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 1.4rem 0;
+}
+@media (max-width: 700px) { .editor-split { grid-template-columns: 1fr; } }
+.editor-pane {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.editor-pane-hdr {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 8px 14px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.editor-textarea {
+  width: 100%;
+  min-height: 220px;
+  background: transparent;
+  border: none;
+  padding: 1.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.7;
+  color: var(--code-txt);
+  resize: vertical;
+  outline: none;
+}
+.preview-pane {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.preview-pane-hdr {
+  background: #f0f0f0;
+  border-bottom: 1px solid #ddd;
+  padding: 8px 14px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: #666;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.preview-iframe {
+  width: 100%;
+  min-height: 220px;
+  border: none;
+  background: white;
+}
+
+/* Semantic showcase */
+.semantic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.8rem;
+  margin: 1.2rem 0;
+}
+.sem-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+  position: relative;
+  transition: border-color 0.2s;
+}
+.sem-card:hover { border-color: var(--accent); }
+.sem-tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: #ff6e96;
+  background: rgba(255,110,150,0.1);
+  border: 1px solid rgba(255,110,150,0.2);
+  padding: 2px 7px;
+  border-radius: 4px;
+  display: inline-block;
+  margin-bottom: 6px;
+}
+.sem-card p { font-size: 0.82rem; color: var(--ink2); line-height: 1.6; }
+
+/* Attributes quiz */
+.quiz-area { margin: 1.4rem 0; }
+.quiz-q {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.4rem;
+  margin-bottom: 1rem;
+}
+.quiz-q p { font-size: 0.9rem; font-weight: 600; margin-bottom: 1rem; color: var(--ink); }
+.quiz-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.quiz-opt {
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  padding: 7px 14px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--ink2);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.quiz-opt:hover { border-color: var(--accent); color: var(--accent); }
+.quiz-opt.correct { background: rgba(0,229,160,0.12); border-color: var(--accent3); color: var(--accent3); }
+.quiz-opt.wrong { background: rgba(255,107,107,0.1); border-color: var(--accent2); color: var(--accent2); }
+.quiz-feedback { font-size: 0.82rem; margin-top: 8px; color: var(--ink2); min-height: 20px; }
+
+/* Form builder */
+.form-builder {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 1.4rem 0;
+}
+.fb-header {
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 16px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.fb-btn {
+  background: var(--tag-bg);
+  border: 1px solid var(--border2);
+  border-radius: 5px;
+  padding: 5px 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink2);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  transition: all 0.2s;
+}
+.fb-btn:hover { border-color: var(--accent); color: var(--accent); }
+.fb-body { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+@media (max-width: 600px) { .fb-body { grid-template-columns: 1fr; } }
+.fb-code { background: var(--code-bg); padding: 1.4rem; font-family: var(--font-mono); font-size: 0.76rem; color: var(--code-txt); line-height: 1.8; white-space: pre-wrap; border-right: 1px solid var(--border); }
+.fb-preview { background: #fff; padding: 1.4rem; }
+.fb-preview label { display: block; font-size: 0.82rem; color: #333; margin-bottom: 3px; font-weight: 600; font-family: Arial, sans-serif; }
+.fb-preview input, .fb-preview select, .fb-preview textarea {
+  display: block; width: 100%;
+  padding: 7px 10px;
+  margin-bottom: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+}
+.fb-preview button {
+  background: #0066cc;
+  color: white;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+</style>
+</head>
+<body>
+
+<nav class="site-nav" id="siteNav">
+  <div class="nav-top">
+    <a href="index.html" class="nav-logo">Brijesh<span>.</span>Gurung</a>
+    <p class="nav-tagline">Full Stack ePortfolio</p>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html"><span class="nav-icon">⌂</span>Home</a></li>
+    <li><a href="fullstack.html"><span class="nav-icon">⬡</span>Full Stack</a></li>
+    <li><a href="html.html" class="active"><span class="nav-icon">◈</span>HTML</a></li>
+    <li><a href="css.html"><span class="nav-icon">◉</span>CSS</a></li>
+    <li><a href="bootstrap.html"><span class="nav-icon">⬟</span>Bootstrap</a></li>
+    <li><a href="javascript.html"><span class="nav-icon">◈</span>JavaScript</a></li>
+  </ul>
+  <div class="nav-bottom">
+    <span class="nav-status" style="display:none;"></span>
+    <button class="theme-toggle" id="themeToggle"><span class="icon-light">☀️</span><span class="icon-dark">🌙</span></button>
+  </div>
+</nav>
+<button class="nav-hamburger" id="hamburger">☰</button>
+<div class="nav-backdrop" id="navBackdrop"></div>
+
+<div class="main-wrap">
+
+  <div class="page-hero">
+    <div class="page-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1542831371-29b0f74f9713?w=1600&q=75')"></div>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <p class="page-label">02 — Markup</p>
+      <h1>HyperText<br><em>Markup Language</em></h1>
+      <p>The skeleton of every web page. HTML defines structure, meaning, and content — and when written well, it communicates intent to both browsers and screen readers.</p>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- TOPIC 1: What is HTML -->
+    <div class="block fade-in">
+      <div class="topic-header">
+        <span class="topic-num">TOPIC 01</span>
+        <h2>What is HTML?</h2>
+      </div>
+      <div class="def-box">
+        <p class="def-label">Definition</p>
+        <p><strong>HTML (HyperText Markup Language)</strong> is the standard language for creating web pages. It uses <strong>tags</strong> — keywords wrapped in angle brackets — to annotate text, creating elements that browsers interpret and render visually. HTML describes the <em>structure</em> and <em>meaning</em> of content, not its appearance (that's CSS's job).</p>
+      </div>
+      <div class="card-grid card-grid-3">
+        <div class="c-card">
+          <span class="c-icon">🏗️</span>
+          <h3>Structure</h3>
+          <p>HTML organises content into headings, paragraphs, lists, tables, and sections — creating a logical hierarchy.</p>
+        </div>
+        <div class="c-card">
+          <span class="c-icon">🔤</span>
+          <h3>Meaning (Semantics)</h3>
+          <p>Semantic tags like <code>&lt;article&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code> tell browsers and screen readers what the content is.</p>
+        </div>
+        <div class="c-card">
+          <span class="c-icon">🔗</span>
+          <h3>Hypertext</h3>
+          <p>The "HT" in HTML — links (<code>&lt;a href&gt;</code>) connect pages, creating the interconnected "web" of the internet.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOPIC 2: Document Structure -->
+    <div class="block fade-in">
+      <div class="topic-header">
+        <span class="topic-num">TOPIC 02</span>
+        <h2>The HTML Document Structure</h2>
+      </div>
+      <div class="def-box">
+        <p class="def-label">Definition</p>
+        <p>Every HTML document follows a mandatory structure: a <strong>DOCTYPE declaration</strong> that tells the browser the document is HTML5, a root <code>&lt;html&gt;</code> element containing a <code>&lt;head&gt;</code> (metadata, invisible to users) and a <code>&lt;body&gt;</code> (all visible content).</p>
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-header"><div class="code-dots"><span class="cd-r"></span><span class="cd-y"></span><span class="cd-g"></span></div><span class="code-fname">index.html — complete document structure</span></div>
+        <div class="code-block"><span class="cm">&lt;!-- DOCTYPE tells browser: this is HTML5, not older XHTML --&gt;</span>
+<span class="tag">&lt;!DOCTYPE html&gt;</span>
+<span class="tag">&lt;html</span> <span class="at">lang=</span><span class="str">"en"</span><span class="tag">&gt;</span>
+
+  <span class="cm">&lt;!-- HEAD: metadata, not rendered on page --&gt;</span>
+  <span class="tag">&lt;head&gt;</span>
+    <span class="tag">&lt;meta</span> <span class="at">charset=</span><span class="str">"UTF-8"</span><span class="tag">&gt;</span>            <span class="cm">&lt;!-- Character encoding --&gt;</span>
+    <span class="tag">&lt;meta</span> <span class="at">name=</span><span class="str">"viewport"</span> <span class="at">content=</span><span class="str">"width=device-width, initial-scale=1"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;title&gt;</span>My Page Title<span class="tag">&lt;/title&gt;</span>   <span class="cm">&lt;!-- Browser tab text --&gt;</span>
+    <span class="tag">&lt;link</span> <span class="at">rel=</span><span class="str">"stylesheet"</span> <span class="at">href=</span><span class="str">"style.css"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;/head&gt;</span>
+
+  <span class="cm">&lt;!-- BODY: everything visible to the user --&gt;</span>
+  <span class="tag">&lt;body&gt;</span>
+    <span class="tag">&lt;h1&gt;</span>Hello, World!<span class="tag">&lt;/h1&gt;</span>
+    <span class="tag">&lt;p&gt;</span>This is rendered in the browser.<span class="tag">&lt;/p&gt;</span>
+  <span class="tag">&lt;/body&gt;</span>
+
+<span class="tag">&lt;/html&gt;</span></div>
+      </div>
+      <div class="explain"><strong>The DOM (Document Object Model)</strong> is what the browser builds from your HTML. It's a tree of objects in memory — each HTML element becomes a node. JavaScript uses the DOM to read and modify your page dynamically.</div>
+
+      <div class="dom-tree">
+        <div><span class="dn">Document</span></div>
+        <div><span class="di">└</span><span class="dn">&lt;html&gt;</span></div>
+        <div><span class="di"> </span><span class="di">├</span><span class="dn">&lt;head&gt;</span></div>
+        <div><span class="di"> </span><span class="di">│</span><span class="di"> </span><span class="di">├</span><span class="dn">&lt;meta&gt;</span> <span class="da">charset="UTF-8"</span></div>
+        <div><span class="di"> </span><span class="di">│</span><span class="di"> </span><span class="di">└</span><span class="dn">&lt;title&gt;</span> <span class="dt">"My Page"</span></div>
+        <div><span class="di"> </span><span class="di">└</span><span class="dn">&lt;body&gt;</span></div>
+        <div><span class="di"> </span><span class="di"> </span><span class="di"> </span><span class="di">├</span><span class="dn">&lt;header&gt;</span></div>
+        <div><span class="di"> </span><span class="di"> </span><span class="di"> </span><span class="di">│</span><span class="di"> </span><span class="di">└</span><span class="dn">&lt;h1&gt;</span> <span class="dt">"Title"</span></div>
+        <div><span class="di"> </span><span class="di"> </span><span class="di"> </span><span class="di">├</span><span class="dn">&lt;main&gt;</span></div>
+        <div><span class="di"> </span><span class="di"> </span><span class="di"> </span><span class="di">│</span><span class="di"> </span><span class="di">└</span><span class="dn">&lt;p&gt;</span> <span class="dt">"Content..."</span></div>
+        <div><span class="di"> </span><span class="di"> </span><span class="di"> </span><span class="di">└</span><span class="dn">&lt;footer&gt;</span></div>
+      </div>
+    </div>
+
+    <!-- TOPIC 3: Semantic HTML -->
+    <div class="block fade-in">
+      <div class="topic-header">
+        <span class="topic-num">TOPIC 03</span>
+        <h2>Semantic HTML Elements</h2>
+      </div>
+      <div class="def-box">
+        <p class="def-label">Definition</p>
+        <p><strong>Semantic HTML</strong> uses elements whose names describe their purpose and content. Instead of wrapping everything in <code>&lt;div&gt;</code> elements, semantic tags communicate meaning — <code>&lt;nav&gt;</code> clearly signals navigation, <code>&lt;article&gt;</code> signals self-contained content. This improves SEO and screen reader accessibility.</p>
+      </div>
+      <div class="semantic-grid">
+        <div class="sem-card"><span class="sem-tag">&lt;header&gt;</span><p>Top section of a page or article. Typically contains logo, navigation, and headings.</p></div>
+        <div class="sem-card"><span class="sem-tag">&lt;nav&gt;</span><p>Contains navigation links. Screen readers announce "navigation landmark" to users.</p></div>
+        <div class="sem-card"><span class="sem-tag">&lt;main&gt;</span><p>The primary content of the page. Only one per page. Helps skip-to-content links.</p></div>
+        <div class="sem-card"><span class="sem-tag">&lt;article&gt;</span><p>Self-contained content that could stand alone — a blog post, news item, or comment.</p></div>
+        <div class="sem-card"><span class="sem-tag">&lt;section&gt;</span><p>A thematic grouping of content, typically with a heading. Divides a page into chapters.</p></div>
+        <div class="sem-card"><span class="sem-tag">&lt;aside&gt;</span><p>Content tangentially related to surrounding content — sidebars, pull quotes, ads.</p></div>
+        <div class="sem-card"><span class="sem-tag">&lt;footer&gt;</span><p>Bottom section containing authorship, copyright, related links, or contact information.</p></div>
+        <div class="sem-card"><span class="sem-tag">&lt;figure&gt;</span><p>Self-contained media (image, diagram, code) with an optional <code>&lt;figcaption&gt;</code> description.</p></div>
+      </div>
+    </div>
+
+    <!-- TOPIC 4: Live HTML Editor -->
+    <div class="block fade-in">
+      <div class="topic-header">
+        <span class="topic-num">TOPIC 04</span>
+        <h2>Live HTML Editor — Type &amp; See</h2>
+      </div>
+      <p style="font-size:0.88rem;color:var(--ink2);margin-bottom:1rem;">Edit the HTML on the left and watch it render in real time on the right. Experiment with tags, attributes, and structure.</p>
+      <div class="editor-split">
+        <div class="editor-pane">
+          <div class="editor-pane-hdr">✏️ Edit HTML Here</div>
+          <textarea class="editor-textarea" id="liveEditor" spellcheck="false">&lt;h2 style="color:#5b8cff;font-family:serif"&gt;Hello, HTML!&lt;/h2&gt;
+&lt;p&gt;I am a &lt;strong&gt;paragraph&lt;/strong&gt; element.&lt;/p&gt;
+&lt;ul&gt;
+  &lt;li&gt;First item&lt;/li&gt;
+  &lt;li&gt;Second item&lt;/li&gt;
+  &lt;li&gt;Third item&lt;/li&gt;
+&lt;/ul&gt;
+&lt;a href="#" style="color:#00e5a0"&gt;A link element&lt;/a&gt;
+&lt;br&gt;&lt;br&gt;
+&lt;img src="https://via.placeholder.com/200x80?text=IMG" alt="demo"&gt;</textarea>
+        </div>
+        <div class="preview-pane">
+          <div class="preview-pane-hdr">👁 Live Preview</div>
+          <iframe id="livePreview" class="preview-iframe" sandbox="allow-same-origin"></iframe>
+        </div>
+      </div>
+      <div class="explain"><strong>How this works:</strong> JavaScript reads the textarea's value and writes it into an iframe's document using <code>document.write()</code>. This is exactly how browsers parse HTML — character by character into DOM nodes.</div>
+    </div>
+
+    <!-- TOPIC 5: HTML Attributes -->
+    <div class="block fade-in">
+      <div class="topic-header">
+        <span class="topic-num">TOPIC 05</span>
+        <h2>HTML Attributes</h2>
+      </div>
+      <div class="def-box">
+        <p class="def-label">Definition</p>
+        <p><strong>Attributes</strong> provide additional information about HTML elements. They are placed inside the opening tag as <strong>name="value"</strong> pairs. Some attributes are universal (like <code>id</code>, <code>class</code>, <code>style</code>), while others are specific to certain elements (like <code>href</code> on <code>&lt;a&gt;</code>, or <code>src</code> on <code>&lt;img&gt;</code>).</p>
+      </div>
+      <div class="code-wrap">
+        <div class="code-header"><div class="code-dots"><span class="cd-r"></span><span class="cd-y"></span><span class="cd-g"></span></div><span class="code-fname">attributes-demo.html</span></div>
+        <div class="code-block"><span class="cm">&lt;!-- The "href" attribute defines WHERE the link goes --&gt;</span>
+<span class="tag">&lt;a</span> <span class="at">href=</span><span class="str">"https://example.com"</span> <span class="at">target=</span><span class="str">"_blank"</span> <span class="at">rel=</span><span class="str">"noopener"</span><span class="tag">&gt;</span>Visit Site<span class="tag">&lt;/a&gt;</span>
+
+<span class="cm">&lt;!-- "src" and "alt" are required for images --&gt;</span>
+<span class="tag">&lt;img</span> <span class="at">src=</span><span class="str">"photo.jpg"</span> <span class="at">alt=</span><span class="str">"A description"</span> <span class="at">width=</span><span class="str">"400"</span> <span class="at">loading=</span><span class="str">"lazy"</span><span class="tag">&gt;</span>
+
+<span class="cm">&lt;!-- "id" is unique per page; "class" groups elements for CSS --&gt;</span>
+<span class="tag">&lt;div</span> <span class="at">id=</span><span class="str">"hero"</span> <span class="at">class=</span><span class="str">"container featured"</span><span class="tag">&gt;</span>...<span class="tag">&lt;/div&gt;</span>
+
+<span class="cm">&lt;!-- "data-*" attributes store custom data for JavaScript --&gt;</span>
+<span class="tag">&lt;button</span> <span class="at">data-user-id=</span><span class="str">"42"</span> <span class="at">data-action=</span><span class="str">"delete"</span><span class="tag">&gt;</span>Delete<span class="tag">&lt;/button&gt;</span></div>
+      </div>
+
+      <!-- Quiz -->
+      <div class="quiz-area">
+        <p style="font-family:'Syne Mono',monospace;font-size:0.62rem;color:var(--accent);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:1rem;">Quick Knowledge Check</p>
+        <div class="quiz-q" id="q1">
+          <p>Which attribute makes a link open in a new browser tab?</p>
+          <div class="quiz-options">
+            <div class="quiz-opt" onclick="checkQuiz('q1', this, false)">rel="noopener"</div>
+            <div class="quiz-opt" onclick="checkQuiz('q1', this, true)">target="_blank"</div>
+            <div class="quiz-opt" onclick="checkQuiz('q1', this, false)">href="#new"</div>
+            <div class="quiz-opt" onclick="checkQuiz('q1', this, false)">open="new"</div>
+          </div>
+          <p class="quiz-feedback" id="q1-fb"></p>
+        </div>
+        <div class="quiz-q" id="q2">
+          <p>What does the <code>alt</code> attribute on an <code>&lt;img&gt;</code> do?</p>
+          <div class="quiz-options">
+            <div class="quiz-opt" onclick="checkQuiz('q2', this, false)">Sets image dimensions</div>
+            <div class="quiz-opt" onclick="checkQuiz('q2', this, false)">Adds a tooltip on hover</div>
+            <div class="quiz-opt" onclick="checkQuiz('q2', this, true)">Provides accessible text description</div>
+            <div class="quiz-opt" onclick="checkQuiz('q2', this, false)">Links to another image</div>
+          </div>
+          <p class="quiz-feedback" id="q2-fb"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOPIC 6: HTML Forms -->
+    <div class="block fade-in">
+      <div class="topic-header">
+        <span class="topic-num">TOPIC 06</span>
+        <h2>HTML Forms — Interactive Builder</h2>
+      </div>
+      <div class="def-box">
+        <p class="def-label">Definition</p>
+        <p>HTML <strong>forms</strong> are the primary way users submit data to a web server. The <code>&lt;form&gt;</code> element groups input fields. When submitted, the browser packages the field values and sends them via HTTP — GET (appended to the URL) or POST (in the request body, used for sensitive data like passwords).</p>
+      </div>
+      <p style="font-size:0.88rem;color:var(--ink2);margin-bottom:1rem;">Click the buttons to add form fields and watch the HTML and preview update instantly.</p>
+      <div class="form-builder">
+        <div class="fb-header">
+          <button class="fb-btn" onclick="addField('text')">+ Text Input</button>
+          <button class="fb-btn" onclick="addField('email')">+ Email</button>
+          <button class="fb-btn" onclick="addField('password')">+ Password</button>
+          <button class="fb-btn" onclick="addField('select')">+ Dropdown</button>
+          <button class="fb-btn" onclick="addField('textarea')">+ Textarea</button>
+          <button class="fb-btn" onclick="resetForm()">↺ Reset</button>
+        </div>
+        <div class="fb-body">
+          <div class="fb-code" id="formCode">&lt;form action="submit.php" method="POST"&gt;
+  &lt;!-- Add fields above --&gt;
+&lt;/form&gt;</div>
+          <div class="fb-preview" id="formPreview">
+            <p style="font-size:12px;color:#999;font-family:Arial">Click buttons above to build a form...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <nav class="page-nav">
+    <a href="fullstack.html" class="pnav-btn">
+      <span class="pn-dir">← Previous</span>
+      <span class="pn-label">Full Stack</span>
+    </a>
+    <a href="css.html" class="pnav-btn next">
+      <span class="pn-dir">Next →</span>
+      <span class="pn-label">CSS</span>
+    </a>
+  </nav>
+  <footer class="site-footer">
+    <div><p class="footer-name">Brijesh Gurung</p><p class="footer-meta">Full Stack ePortfolio</p></div>
+    <p class="footer-meta">Page 02 — HTML</p>
+  </footer>
+</div>
+
+<script>
+(function(){ var s=localStorage.getItem('theme')||'dark'; document.documentElement.setAttribute('data-theme',s); })();
+document.getElementById('themeToggle').addEventListener('click',function(){ var n=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark'; document.documentElement.setAttribute('data-theme',n); localStorage.setItem('theme',n); });
+var nav=document.getElementById('siteNav'),hb=document.getElementById('hamburger'),bd=document.getElementById('navBackdrop');
+hb.addEventListener('click',function(){ nav.classList.toggle('open'); bd.classList.toggle('open'); });
+bd.addEventListener('click',function(){ nav.classList.remove('open'); bd.classList.remove('open'); });
+var obs=new IntersectionObserver(function(e){ e.forEach(function(x){ if(x.isIntersecting) x.target.classList.add('visible'); }); },{threshold:0.08});
+document.querySelectorAll('.fade-in').forEach(function(el){ obs.observe(el); });
+
+// Live editor
+var editor = document.getElementById('liveEditor');
+var preview = document.getElementById('livePreview');
+function updatePreview(){
+  var doc = preview.contentDocument || preview.contentWindow.document;
+  doc.open(); doc.write(editor.value); doc.close();
+}
+editor.addEventListener('input', updatePreview);
+updatePreview();
+
+// Quiz
+function checkQuiz(qid, el, correct){
+  var container = document.getElementById(qid);
+  if(container.querySelector('.correct') || container.querySelector('.wrong')) return;
+  el.classList.add(correct ? 'correct' : 'wrong');
+  var fb = document.getElementById(qid+'-fb');
+  fb.textContent = correct ? '✓ Correct! Well done.' : '✗ Not quite — try another option.';
+  fb.style.color = correct ? 'var(--accent3)' : 'var(--accent2)';
+  if(!correct){
+    container.querySelectorAll('.quiz-opt').forEach(function(opt){
+      if(opt.getAttribute('onclick').includes('true')) opt.classList.add('correct');
+    });
+  }
+}
+
+// Form builder
+var formFields = [];
+function addField(type){
+  formFields.push(type);
+  renderForm();
+}
+function resetForm(){ formFields = []; renderForm(); }
+function renderForm(){
+  var codeEl = document.getElementById('formCode');
+  var previewEl = document.getElementById('formPreview');
+  var codeLines = ['&lt;form action="submit.php" method="POST"&gt;'];
+  var previewHTML = '';
+  formFields.forEach(function(t, i){
+    var name = t + (i+1);
+    var label = t.charAt(0).toUpperCase() + t.slice(1) + ' ' + (i+1);
+    if(t === 'select'){
+      codeLines.push('  &lt;label for="' + name + '"&gt;' + label + '&lt;/label&gt;');
+      codeLines.push('  &lt;select id="' + name + '" name="' + name + '"&gt;');
+      codeLines.push('    &lt;option&gt;Option A&lt;/option&gt;');
+      codeLines.push('    &lt;option&gt;Option B&lt;/option&gt;');
+      codeLines.push('  &lt;/select&gt;');
+      previewHTML += '<label>' + label + '</label><select><option>Option A</option><option>Option B</option></select>';
+    } else if(t === 'textarea'){
+      codeLines.push('  &lt;label for="' + name + '"&gt;' + label + '&lt;/label&gt;');
+      codeLines.push('  &lt;textarea id="' + name + '" name="' + name + '" rows="3"&gt;&lt;/textarea&gt;');
+      previewHTML += '<label>' + label + '</label><textarea rows="3"></textarea>';
+    } else {
+      codeLines.push('  &lt;label for="' + name + '"&gt;' + label + '&lt;/label&gt;');
+      codeLines.push('  &lt;input type="' + t + '" id="' + name + '" name="' + name + '"&gt;');
+      previewHTML += '<label>' + label + '</label><input type="' + t + '">';
+    }
+  });
+  if(formFields.length > 0){
+    codeLines.push('  &lt;button type="submit"&gt;Submit&lt;/button&gt;');
+    previewHTML += '<button>Submit</button>';
+  } else {
+    codeLines.push('  &lt;!-- Add fields above --&gt;');
+  }
+  codeLines.push('&lt;/form&gt;');
+  codeEl.innerHTML = codeLines.join('\n');
+  previewEl.innerHTML = previewHTML || '<p style="font-size:12px;color:#999;font-family:Arial">Click buttons above...</p>';
+}
+</script>
+</body>
+</html>

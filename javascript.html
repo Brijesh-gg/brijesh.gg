@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JavaScript — Brijesh Gurung ePortfolio</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+/* ── JS Page Extras ── */
+.token-kw   { color: #c792ea; }
+.token-fn   { color: #82aaff; }
+.token-str  { color: #c3e88d; }
+.token-num  { color: #f78c6c; }
+.token-cm   { color: #546e7a; font-style: italic; }
+.token-tag  { color: #f07178; }
+.token-bool { color: #ff9cac; }
+
+/* ── Event Visualiser ── */
+.evt-board {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 1.4rem 0;
+}
+.evt-board-body {
+  padding: 1.4rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.4rem;
+}
+@media (max-width: 640px) { .evt-board-body { grid-template-columns: 1fr; } }
+.evt-target {
+  background: var(--surface2);
+  border: 2px dashed var(--border2);
+  border-radius: 10px;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.2s, background 0.2s;
+  position: relative;
+  padding: 1.4rem;
+}
+.evt-target:hover { border-color: var(--accent); background: var(--glow); }
+.evt-target h4 { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); }
+.evt-target .evt-icon { font-size: 2.5rem; }
+.evt-log {
+  background: var(--code-bg);
+  border-radius: 10px;
+  padding: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  min-height: 200px;
+  overflow-y: auto;
+  max-height: 200px;
+}
+.evt-log-item {
+  padding: 3px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  animation: slideIn 0.15s ease;
+}
+.evt-time { color: var(--muted); min-width: 52px; }
+.evt-name { color: var(--accent); }
+.evt-detail { color: var(--ink2); }
+@keyframes slideIn { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
+
+/* ── Password Strength Meter ── */
+.pw-demo {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.6rem;
+  margin: 1.4rem 0;
+}
+.pw-input-wrap {
+  position: relative;
+  margin-bottom: 1rem;
+}
+.pw-input {
+  width: 100%;
+  background: var(--surface2);
+  border: 1.5px solid var(--border2);
+  border-radius: 8px;
+  padding: 12px 48px 12px 14px;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.pw-input:focus { border-color: var(--accent); }
+.pw-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+.pw-bars {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 0.6rem;
+}
+.pw-bar {
+  flex: 1;
+  height: 5px;
+  border-radius: 4px;
+  background: var(--border2);
+  transition: background 0.3s;
+}
+.pw-label {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+  transition: color 0.3s;
+}
+.pw-checks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem 1rem;
+}
+.pw-check {
+  font-size: 0.8rem;
+  color: var(--ink2);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: color 0.3s;
+}
+.pw-check.pass { color: var(--accent3); }
+.pw-check-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--border2);
+  flex-shrink: 0;
+  transition: background 0.3s;
+}
+.pw-check.pass .pw-check-dot { background: var(--accent3); }
+
+/* ── Live Regex Tester ── */
+.regex-demo {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 1.4rem 0;
+}
+.regex-toolbar {
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+  padding: 0.8rem 1.2rem;
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.rx-preset {
+  background: var(--tag-bg);
+  border: 1px solid var(--border2);
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink2);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.rx-preset:hover, .rx-preset.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.regex-body { padding: 1.2rem; }
+.regex-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+@media (max-width: 640px) { .regex-row { grid-template-columns: 1fr; } }
+.rx-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  margin-bottom: 0.4rem;
+}
+.rx-input {
+  width: 100%;
+  background: var(--code-bg);
+  border: 1.5px solid var(--border2);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--code-txt);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.rx-input:focus { border-color: var(--accent); }
+.rx-input.error { border-color: var(--accent2); color: var(--accent2); }
+.rx-output {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.9;
+  min-height: 80px;
+  word-break: break-all;
+}
+.rx-match {
+  background: rgba(91,140,255,0.35);
+  border-radius: 3px;
+  outline: 2px solid rgba(91,140,255,0.6);
+  padding: 0 1px;
+}
+.rx-stats {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+}
+.rx-stat { color: var(--ink2); }
+.rx-stat span { color: var(--accent); font-weight: 700; }
+
+/* ── Fetch API Explorer ── */
+.fetch-demo {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 1.4rem 0;
+}
+.fetch-toolbar {
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+  padding: 0.8rem 1.2rem;
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.fetch-method {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent3);
+  background: rgba(0,229,160,0.1);
+  border: 1px solid rgba(0,229,160,0.25);
+  border-radius: 4px;
+  padding: 4px 8px;
+  flex-shrink: 0;
+}
+.fetch-url {
+  flex: 1;
+  background: var(--code-bg);
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink2);
+  outline: none;
+}
+.fetch-btn {
+  background: var(--accent);
+  border: none;
+  border-radius: 6px;
+  padding: 7px 16px;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  flex-shrink: 0;
+}
+.fetch-btn:hover { opacity: 0.85; }
+.fetch-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.fetch-body { padding: 1.2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media (max-width: 640px) { .fetch-body { grid-template-columns: 1fr; } }
+.fetch-panel-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  margin-bottom: 0.5rem;
+}
+.fetch-code {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.8;
+  min-height: 180px;
+  overflow-y: auto;
+  max-height: 280px;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+.fetch-result {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.8;
+  min-height: 180px;
+  overflow-y: auto;
+  max-height: 280px;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+.status-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+}
+.status-ok   { background: rgba(0,229,160,0.15); color: var(--accent3); border: 1px solid rgba(0,229,160,0.3); }
+.status-err  { background: rgba(255,107,107,0.15); color: var(--accent2); border: 1px solid rgba(255,107,107,0.3); }
+.status-wait { background: rgba(91,140,255,0.15); color: var(--accent); border: 1px solid rgba(91,140,255,0.3); }
+
+/* JSON syntax highlighting */
+.j-key   { color: #82aaff; }
+.j-str   { color: #c3e88d; }
+.j-num   { color: #f78c6c; }
+.j-bool  { color: #c792ea; }
+.j-null  { color: #546e7a; }
+
+/* ── Closures Visual ── */
+.closure-vis {
+  position: relative;
+  margin: 1.4rem 0;
+}
+.scope-box {
+  border: 2px solid;
+  border-radius: 10px;
+  padding: 1rem 1.2rem 1.2rem;
+  margin-bottom: 0;
+  position: relative;
+}
+.scope-box.global  { border-color: rgba(91,140,255,0.4); background: rgba(91,140,255,0.04); }
+.scope-box.outer   { border-color: rgba(0,229,160,0.35); background: rgba(0,229,160,0.03); margin: 0.8rem 1rem; }
+.scope-box.inner   { border-color: rgba(255,107,107,0.3); background: rgba(255,107,107,0.03); margin: 0.8rem 1.2rem; }
+.scope-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 2px 8px;
+  border-radius: 4px;
+  position: absolute;
+  top: -10px; left: 12px;
+}
+.scope-box.global  .scope-label { background: rgba(91,140,255,0.2); color: var(--accent); }
+.scope-box.outer   .scope-label { background: rgba(0,229,160,0.15); color: var(--accent3); }
+.scope-box.inner   .scope-label { background: rgba(255,107,107,0.15); color: var(--accent2); }
+.scope-vars {
+  margin-top: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.9;
+}
+.svar-name { color: var(--accent); }
+.svar-eq   { color: var(--muted); }
+.svar-val  { color: var(--code-txt); }
+.closure-demo-ctrl {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+.closure-counter-out {
+  font-family: var(--font-mono);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--accent);
+  min-width: 60px;
+}
+.closure-btn {
+  background: var(--surface2);
+  border: 1.5px solid var(--border2);
+  border-radius: 8px;
+  padding: 8px 18px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--ink);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.closure-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--glow); }
+
+/* ── Array Methods ── */
+.array-vis {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 0.8rem 0;
+}
+.arr-item {
+  background: var(--surface2);
+  border: 1.5px solid var(--border2);
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--ink);
+  transition: all 0.3s;
+  position: relative;
+}
+.arr-item.highlight { background: rgba(91,140,255,0.2); border-color: var(--accent); color: var(--accent); }
+.arr-item.filtered  { background: rgba(0,229,160,0.15); border-color: var(--accent3); color: var(--accent3); }
+.arr-item.mapped    { background: rgba(255,107,107,0.15); border-color: var(--accent2); color: var(--accent2); }
+.arr-item.removed   { opacity: 0.2; text-decoration: line-through; }
+.arr-methods-ctrl {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+.arr-btn {
+  background: var(--tag-bg);
+  border: 1px solid var(--border2);
+  border-radius: 20px;
+  padding: 5px 14px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink2);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.arr-btn:hover, .arr-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.arr-result-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--muted);
+  margin: 0.6rem 0 0.3rem;
+}
+</style>
+</head>
+<body>
+<script>(function(){ var s=localStorage.getItem('theme')||'dark'; document.documentElement.setAttribute('data-theme',s); })();</script>
+
+<nav class="site-nav" id="siteNav">
+  <div class="nav-top">
+    <a href="index.html" class="nav-logo">Brijesh<span>.</span>Gurung</a>
+    <p class="nav-tagline">Full Stack ePortfolio</p>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html"><span class="nav-icon">⌂</span>Home</a></li>
+    <li><a href="fullstack.html"><span class="nav-icon">⬡</span>Full Stack</a></li>
+    <li><a href="html.html"><span class="nav-icon">◈</span>HTML</a></li>
+    <li><a href="css.html"><span class="nav-icon">◉</span>CSS</a></li>
+    <li><a href="bootstrap.html"><span class="nav-icon">⬟</span>Bootstrap</a></li>
+    <li><a href="javascript.html" class="active"><span class="nav-icon">◈</span>JavaScript</a></li>
+  </ul>
+  <div class="nav-bottom">
+    <span class="nav-status" style="display:none;"></span>
+    <button class="theme-toggle" id="themeToggle"><span class="icon-light">☀️</span><span class="icon-dark">🌙</span></button>
+  </div>
+</nav>
+<button class="nav-hamburger" id="hamburger">☰</button>
+<div class="nav-backdrop" id="navBackdrop"></div>
+
+<div class="main-wrap">
+
+  <div class="page-hero">
+    <div class="page-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1600&q=75')"></div>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <p class="page-label">05 — Language</p>
+      <h1>JavaScript<br><em>The Language of the Web</em></h1>
+      <p>The only programming language that runs natively in every browser. From DOM manipulation to async data fetching — explore the core concepts that power interactive web experiences.</p>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- TOPIC 1: What is JavaScript + DOM -->
+    <div class="block fade-in">
+      <div class="topic-header">
+        <span class="topic-num">TOPIC 01</span>
+        <h2>What is JavaScript &amp; the DOM?</h2>
+      </div>
+      <div class="def-box">
+        <p class="def-label">Definition</p>
+        <p><strong>JavaScript (JS)</strong> is a high-level, interpreted programming language created in 1995 by Brendan Eich. It is one of the three core technologies of the web alongside HTML and CSS. While HTML structures content and CSS styles it, JavaScript <strong>makes it interactive</strong> — responding to user actions, updating the page without reloads, and communicating with servers.</p>
+      </div>
+      <div class="def-box" style="margin-top:0.8rem;">
+        <p class="def-label">The DOM</p>
+        <p>The <strong>Document Object Model (DOM)</strong> is a tree-shaped representation of your HTML page that JavaScript can read and modify. When you run <code>document.getElementById('box')</code>, JavaScript is traversing this tree to find an element and let you change its text, styles, or attributes dynamically.</p>
+      </div>
+
+      <div class="card-grid card-grid-3" style="margin-top:1.4rem;">
+        <div class="c-card"><span class="c-icon">🌐</span><h3>Client-Side</h3><p>JS runs directly in the browser — no server round-trip needed for UI changes. This is what makes pages feel instant and reactive.</p></div>
+        <div class="c-card"><span class="c-icon">🖥️</span><h3>Server-Side (Node.js)</h3><p>With Node.js, the same JS language runs on the server, letting developers share code between frontend and backend — the "Full Stack JS" approach.</p></div>
+        <div class="c-card"><span class="c-icon">⚡</span><h3>Event-Driven</h3><p>JS is built around <em>events</em> — things that happen (clicks, keypresses, scroll, load). You write listeners that respond when events fire.</p></div>
+      </div>
+
+      <div class="explain" style="margin-top:1.4rem;">
+        <p><strong>Selecting &amp; modifying DOM elements:</strong></p>
+      </div>
+      <div class="code-wrap">
+        <div class="code-bar"><span class="code-lang">javascript</span></div>
+        <pre><code><span class="token-cm">// Select elements</span>
+<span class="token-kw">const</span> heading = document.<span class="token-fn">getElementById</span>(<span class="token-str">'main-title'</span>);
+<span class="token-kw">const</span> buttons = document.<span class="token-fn">querySelectorAll</span>(<span class="token-str">'.btn'</span>);
+
+<span class="token-cm">// Modify content &amp; style</span>
+heading.textContent = <span class="token-str">'Hello, World!'</span>;
+heading.style.color = <span class="token-str">'#5b8cff'</span>;
+
+<span class="token-cm">// Create &amp; insert new elements</span>
+<span class="token-kw">const</span> newPara = document.<span class="token-fn">createElement</span>(<span class="token-str">'p'</span>);
+newPara.textContent = <span class="token-str">'Dynamically added!'</span>;
+document.body.<span class="token-fn">appendChild</span>(newPara);
+
+<span class="token-cm">// Remove an element</span>
+heading.<span class="token-fn">remove</span>();</code></pre>
+      </div>
+    </div>
+
+    <!-- TOPIC 2: Events — Live Event Visualiser -->
+    <div class="block fade-in">
+      <div class="topic-header">
+        <span class="topic-num">TOPIC 02</span>
+        <h2>Events &amp; Event Listeners</h2>
+      </div>
+      <div class="def-box">
+        <p class="def-label">Definition</p>
+        <p>An <strong>event</strong> is a signal that something happened in the browser — a click, a keypress, the mouse moving, a form submitting. <strong>Event listeners</strong> are functions you attach to elements using <code>addEventListener()</code>. When the specified event fires, your function runs. This is the core mechanism behind all interactive web UIs.</p>
+      </div>
+      <div class="code-wrap">
+        <div class="code-bar"><span class="code-lang">javascript</span></div>
+        <pre><code><span class="token-kw">const</span> btn = document.<span class="token-fn">querySelector</span>(<span class="token-str">'#myBtn'</span>);
+
+<span class="token-cm">// Attach an event listener</span>
+btn.<span class="token-fn">addEventListener</span>(<span class="token-str">'click'</span>, <span class="token-kw">function</span>(event) {
+  console.<span class="token-fn">log</span>(<span class="token-str">'Button clicked!'</span>, event);
+});
+
+<span class="token-cm">// Arrow function syntax (modern)</span>
+btn.<span class="token-fn">addEventListener</span>(<span class="token-str">'mouseover'</span>, (e) =&gt; {
+  e.target.style.background = <span class="token-str">'#5b8cff'</span>;
+});
+
+<span class="token-cm">// Remove a listener</span>
+btn.<span class="token-fn">removeEventListener</span>(<span class="token-str">'click'</span>, myFunction);</code></pre>
+      </div>
+
+      <p style="font-size:0.88rem;color:var(--ink2);margin-bottom:0.5rem;">Interact with the box below — every event is logged in real time:</p>
+
+      <div class="evt-board">
+        <div class="demo-panel-header" style="background:var(--surface2);border-bottom:1px solid var(--border);padding:0.7rem 1.2rem;display:flex;align-items:center;gap:0.6rem;">
+          <div class="demo-dot"></div>
+          <span class="demo-label">Live Event Logger</span>
+          <button onclick="clearLog()" style="margin-left:auto;background:var(--tag-bg);border:1px solid var(--border2);border-radius:4px;padding:3px 10px;font-family:'Syne Mono',monospace;font-size:0.68rem;color:var(--muted);cursor:pointer;">Clear</button>
+        </div>
+        <div class="evt-board-body">
+          <div class="evt-target" id="evtTarget">
+            <div class="evt-icon">🎯</div>
+            <h4>INTERACT WITH ME</h4>
+            <p style="font-size:0.75rem;color:var(--muted);text-align:center;">Click · Double-click · Hover<br>Scroll · Right-click</p>
+          </div>
+          <div class="evt-log" id="evtLog">
+            <div style="color:var(--muted);font-size:0.72rem;padding:0.5rem 0;">Waiting for events…</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOPIC 3: Arrays & Array Methods -->
+    <div class="block fade-in">
+      <div class="topic-header">
+        <span class="topic-num">TOPIC 03</span>
+        <h2>Arrays &amp; Functional Methods</h2>
+      </div>
+      <div class="def-box">
+        <p class="def-label">Definition</p>
+        <p>An <strong>array</strong> is an ordered list of values stored in a single variable. JavaScript arrays are <em>dynamic</em> — they can grow, shrink, and hold mixed data types. The most powerful aspect of modern JS arrays is their built-in <strong>functional methods</strong>: <code>.map()</code>, <code>.filter()</code>, <code>.reduce()</code>, and others that let you transform data without writing loops.</p>
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-bar"><span class="code-lang">javascript</span></div>
+        <pre><code><span class="token-kw">const</span> scores = [<span class="token-num">45</span>, <span class="token-num">78</span>, <span class="token-num">92</span>, <span class="token-num">33</span>, <span class="token-num">88</span>, <span class="token-num">61</span>, <span class="token-num">74</span>];
+
+<span class="token-cm">// .filter() — keep only passing scores (≥ 60)</span>
+<span class="token-kw">const</span> passing = scores.<span class="token-fn">filter</span>(s =&gt; s &gt;= <span class="token-num">60</span>);
+<span class="token-cm">// → [78, 92, 88, 61, 74]</span>
+
+<span class="token-cm">// .map() — convert to grade letters</span>
+<span class="token-kw">const</span> grades = passing.<span class="token-fn">map</span>(s =&gt; s &gt;= <span class="token-num">90</span> ? <span class="token-str">'A'</span> : s &gt;= <span class="token-num">75</span> ? <span class="token-str">'B'</span> : <span class="token-str">'C'</span>);
+<span class="token-cm">// → ['B', 'A', 'B', 'C', 'C']</span>
+
+<span class="token-cm">// .reduce() — sum all scores</span>
+<span class="token-kw">const</span> total = scores.<span class="token-fn">reduce</span>((acc, s) =&gt; acc + s, <span class="token-num">0</span>);
+<span class="token-cm">// → 471</span>
+
+<span class="token-cm">// .find() — first score above 85</span>
+<span class="token-kw">const</span> high = scores.<span class="token-fn">find</span>(s =&gt; s &gt; <span class="token-num">85</span>);
+<span class="token-cm">// → 92</span></code></pre>
+      </div>
+
+      <p style="font-size:0.88rem;color:var(--ink2);margin:1rem 0 0.4rem;">Click a method to see it applied to the array in real time:</p>
+
+      <div class="demo-panel">
+        <div class="demo-panel-header"><div class="demo-dot"></div><span class="demo-label">Array Methods Visualiser</span></div>
+        <div class="demo-body">
+          <div class="arr-methods-ctrl">
+            <button class="arr-btn" onclick="showArr('original', this)">Original</button>
+            <button class="arr-btn" onclick="showArr('filter', this)">.filter(n ≥ 60)</button>
+            <button class="arr-btn" onclick="showArr('map', this)">.map(n * 2)</button>
+            <button class="arr-btn" onclick="showArr('sort', this)">.sort()</button>
+            <button class="arr-btn" onclick="showArr('reverse', this)">.reverse()</button>
+            <button class="arr-btn" onclick="showArr('find', this)">.find(n > 80)</button>
+          </div>
+          <div class="array-vis" id="arrVis"></div>
+          <div class="arr-result-label" id="arrResultLabel"></div>
+          <div class="code-wrap" style="margin-top:0.4rem;">
+            <div class="code-bar"><span class="code-lang">result</span></div>
+            <pre><code id="arrResultCode" style="color:var(--code-txt);"></code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOPIC 4: Closures — Live Counter Demo -->
+    <div class="block fade-in">
+      <div class="topic-header">
+        <span class="topic-num">TOPIC 04</span>
+        <h2>Closures &amp; Scope</h2>
+      </div>
+      <div class="def-box">
+        <p class="def-label">Definition</p>
+        <p>A <strong>closure</strong> is when an inner function retains access to variables from its outer function, even after the outer function has finished executing. The inner function <em>closes over</em> the outer scope — keeping those variables alive in memory. This is how JavaScript enables private state, factory functions, and many design patterns.</p>
+      </div>
+
+      <div class="card-grid card-grid-2" style="margin-bottom:1.4rem;">
+        <div class="c-card">
+          <span class="c-icon">🔒</span>
+          <h3>Private State</h3>
+          <p>Variables inside the outer function cannot be accessed directly from outside. Only the returned inner function can read or modify them — creating <em>encapsulation</em>.</p>
+        </div>
+        <div class="c-card">
+          <span class="c-icon">🏭</span>
+          <h3>Factory Functions</h3>
+          <p>You can call the outer function multiple times to create independent counter instances, each with their own private count — a classic use case for closures.</p>
+        </div>
+      </div>
+
+      <div class="explain">
+        <p>The scope diagram below shows how variables are accessible at each level:</p>
+      </div>
+
+      <div class="scope-box global">
+        <span class="scope-label">GLOBAL SCOPE</span>
+        <div class="scope-vars">
+          <span class="svar-name">window</span><span class="svar-eq"> = </span><span class="svar-val">{ ... }</span><br>
+          <span class="svar-name">makeCounter</span><span class="svar-eq"> = </span><span class="svar-val">function() { ... }</span>
+        </div>
+        <div class="scope-box outer">
+          <span class="scope-label">OUTER FUNCTION SCOPE — makeCounter()</span>
+          <div class="scope-vars">
+            <span class="svar-name">count</span><span class="svar-eq"> = </span><span class="svar-val" id="scopeCount">0</span>
+            <span style="color:var(--muted);font-size:0.7rem;margin-left:0.5rem;">← private, stays alive</span>
+          </div>
+          <div class="scope-box inner">
+            <span class="scope-label">INNER FUNCTION — increment()</span>
+            <div class="scope-vars">
+              <span class="svar-name">count</span><span class="svar-eq"> ++ </span><span style="color:var(--muted);">← reads &amp; writes outer <em>count</em></span><br>
+              <span class="svar-name">return</span><span class="svar-eq"> </span><span class="svar-val">count</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="code-wrap" style="margin-top:1rem;">
+        <div class="code-bar"><span class="code-lang">javascript</span></div>
+        <pre><code><span class="token-kw">function</span> <span class="token-fn">makeCounter</span>() {
+  <span class="token-kw">let</span> count = <span class="token-num">0</span>;              <span class="token-cm">// private — lives in outer scope</span>
+
+  <span class="token-kw">return</span> {
+    <span class="token-fn">increment</span>: () =&gt; ++count,
+    <span class="token-fn">decrement</span>: () =&gt; --count,
+    <span class="token-fn">reset</span>:     () =&gt; { count = <span class="token-num">0</span>; <span class="token-kw">return</span> count; },
+    <span class="token-fn">value</span>:     () =&gt; count,
+  };
+}
+
+<span class="token-kw">const</span> counter = <span class="token-fn">makeCounter</span>();
+counter.<span class="token-fn">increment</span>(); <span class="token-cm">// 1</span>
+counter.<span class="token-fn">increment</span>(); <span class="token-cm">// 2</span>
+counter.<span class="token-fn">decrement</span>(); <span class="token-cm">// 1</span>
+
+<span class="token-cm">// Each call to makeCounter() creates an independent counter</span>
+<span class="token-kw">const</span> counterB = <span class="token-fn">makeCounter</span>();
+counterB.<span class="token-fn">increment</span>(); <span class="token-cm">// 1 — its OWN count, separate from counter</span></code></pre>
+      </div>
+
+      <div class="demo-panel" style="margin-top:1.2rem;">
+        <div class="demo-panel-header"><div class="demo-dot"></div><span class="demo-label">Live Closure Counter</span></div>
+        <div class="demo-body">
+          <p style="font-size:0.83rem;color:var(--ink2);margin-bottom:1rem;">Two independent closure instances — each maintains its own private <code>count</code>:</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;">
+            <div>
+              <p style="font-family:'Syne Mono',monospace;font-size:0.72rem;color:var(--accent);margin-bottom:0.6rem;">counterA</p>
+              <div class="closure-counter-out" id="cntA">0</div>
+              <div class="closure-demo-ctrl">
+                <button class="closure-btn" onclick="opCounter('A','inc')">+1</button>
+                <button class="closure-btn" onclick="opCounter('A','dec')">−1</button>
+                <button class="closure-btn" onclick="opCounter('A','reset')">Reset</button>
+              </div>
+            </div>
+            <div>
+              <p style="font-family:'Syne Mono',monospace;font-size:0.72rem;color:var(--accent3);margin-bottom:0.6rem;">counterB</p>
+              <div class="closure-counter-out" id="cntB" style="color:var(--accent3);">0</div>
+              <div class="closure-demo-ctrl">
+                <button class="closure-btn" onclick="opCounter('B','inc')">+1</button>
+                <button class="closure-btn" onclick="opCounter('B','dec')">−1</button>
+                <button class="closure-btn" onclick="opCounter('B','reset')">Reset</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOPIC 5: Async/Await & Fetch API — Live Demo -->
+    <div class="block fade-in">
+      <div class="topic-header">
+        <span class="topic-num">TOPIC 05</span>
+        <h2>Async / Await &amp; the Fetch API</h2>
+      </div>
+      <div class="def-box">
+        <p class="def-label">Definition</p>
+        <p><strong>Asynchronous JavaScript</strong> allows code to run non-blocking operations — like fetching data from a server — without freezing the browser. The <code>fetch()</code> API returns a <strong>Promise</strong> (a placeholder for a future value). The <code>async/await</code> syntax makes working with Promises read like regular synchronous code, drastically improving readability over callback-based approaches.</p>
+      </div>
+
+      <div class="card-grid card-grid-3" style="margin-bottom:1.4rem;">
+        <div class="c-card"><span class="c-icon">🤝</span><h3>Promises</h3><p>A Promise is an object representing a future value — it's either <em>pending</em>, <em>resolved</em> (success), or <em>rejected</em> (error).</p></div>
+        <div class="c-card"><span class="c-icon">⏳</span><h3>async / await</h3><p><code>async</code> marks a function as asynchronous. Inside it, <code>await</code> pauses execution until a Promise resolves — without blocking other code.</p></div>
+        <div class="c-card"><span class="c-icon">🌐</span><h3>fetch()</h3><p>The browser's built-in function to make HTTP requests. It replaces older <code>XMLHttpRequest</code> with a clean, Promise-based API.</p></div>
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-bar"><span class="code-lang">javascript</span></div>
+        <pre><code><span class="token-cm">// async/await pattern</span>
+<span class="token-kw">async function</span> <span class="token-fn">getUser</span>(id) {
+  <span class="token-kw">try</span> {
+    <span class="token-kw">const</span> response = <span class="token-kw">await</span> <span class="token-fn">fetch</span>(<span class="token-str">`https://api.example.com/users/${id}`</span>);
+
+    <span class="token-kw">if</span> (!response.ok) <span class="token-kw">throw new</span> <span class="token-fn">Error</span>(<span class="token-str">`HTTP ${response.status}`</span>);
+
+    <span class="token-kw">const</span> data = <span class="token-kw">await</span> response.<span class="token-fn">json</span>();
+    console.<span class="token-fn">log</span>(data);            <span class="token-cm">// { id, name, email, ... }</span>
+    <span class="token-kw">return</span> data;
+  } <span class="token-kw">catch</span> (err) {
+    console.<span class="token-fn">error</span>(<span class="token-str">'Fetch failed:'</span>, err);
+  }
+}</code></pre>
+      </div>
+
+      <p style="font-size:0.88rem;color:var(--ink2);margin:1rem 0 0.4rem;">Live demo — fetch real JSON from a public API and see the response:</p>
+
+      <div class="fetch-demo">
+        <div class="fetch-toolbar">
+          <span class="fetch-method">GET</span>
+          <input class="fetch-url" id="fetchUrl" value="https://jsonplaceholder.typicode.com/users/1" readonly>
+          <button class="fetch-btn" id="fetchRunBtn" onclick="runFetch()">▶ Send Request</button>
+        </div>
+        <div style="background:var(--surface2);border-bottom:1px solid var(--border);padding:0.5rem 1.2rem;display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <button class="rx-preset" onclick="setFetchEndpoint('users/1', this)">User 1</button>
+          <button class="rx-preset active" onclick="setFetchEndpoint('users/1', this)">User 1</button>
+          <button class="rx-preset" onclick="setFetchEndpoint('posts/1', this)">Post 1</button>
+          <button class="rx-preset" onclick="setFetchEndpoint('todos/1', this)">Todo 1</button>
+          <button class="rx-preset" onclick="setFetchEndpoint('comments/1', this)">Comment 1</button>
+          <button class="rx-preset" onclick="setFetchEndpoint('photos/1', this)">Photo 1</button>
+        </div>
+        <div class="fetch-body">
+          <div>
+            <div class="fetch-panel-label">GENERATED CODE</div>
+            <div class="fetch-code" id="fetchCode"></div>
+          </div>
+          <div>
+            <div class="fetch-panel-label">RESPONSE</div>
+            <div id="fetchStatusWrap" style="margin-bottom:0.4rem;"></div>
+            <div class="fetch-result" id="fetchResult"><span style="color:var(--muted);font-size:0.72rem;">Press Send Request to fetch live data…</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOPIC 6: Password Strength Meter + Regex Tester -->
+    <div class="block fade-in">
+      <div class="topic-header">
+        <span class="topic-num">TOPIC 06</span>
+        <h2>String Methods, RegEx &amp; Validation</h2>
+      </div>
+      <div class="def-box">
+        <p class="def-label">Definition</p>
+        <p>JavaScript has powerful built-in <strong>string methods</strong> for searching, transforming, and validating text. <strong>Regular expressions (RegEx)</strong> are patterns used to match character sequences — essential for form validation. Methods like <code>.test()</code>, <code>.match()</code>, and <code>.replace()</code> use RegEx to check if an email is valid, a password is strong enough, or to extract data from strings.</p>
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-bar"><span class="code-lang">javascript</span></div>
+        <pre><code><span class="token-cm">// Common string methods</span>
+<span class="token-kw">const</span> str = <span class="token-str">"Hello, World!"</span>;
+str.<span class="token-fn">toUpperCase</span>();        <span class="token-cm">// "HELLO, WORLD!"</span>
+str.<span class="token-fn">includes</span>(<span class="token-str">'World'</span>);    <span class="token-cm">// true</span>
+str.<span class="token-fn">replace</span>(<span class="token-str">'World'</span>, <span class="token-str">'JS'</span>); <span class="token-cm">// "Hello, JS!"</span>
+str.<span class="token-fn">split</span>(<span class="token-str">', '</span>);           <span class="token-cm">// ['Hello', 'World!']</span>
+
+<span class="token-cm">// Regular expressions</span>
+<span class="token-kw">const</span> emailRegex = <span class="token-str">/^[\w.-]+@[\w.-]+\.\w{2,}$/</span>;
+emailRegex.<span class="token-fn">test</span>(<span class="token-str">'<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="83f6f0e6f1c3e6fbe2eef3efe6ade0ecee">[email&#160;protected]</a>'</span>); <span class="token-cm">// true</span>
+emailRegex.<span class="token-fn">test</span>(<span class="token-str">'not-an-email'</span>);      <span class="token-cm">// false</span>
+
+<span class="token-cm">// Extract all matches</span>
+<span class="token-str">"call 555-1234 or 555-5678"</span>.<span class="token-fn">match</span>(<span class="token-str">/\d{3}-\d{4}/g</span>);
+<span class="token-cm">// → ['555-1234', '555-5678']</span></code></pre>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-top:1.4rem;">
+
+        <!-- Password Strength Meter -->
+        <div>
+          <p style="font-family:'Syne Mono',monospace;font-size:0.72rem;color:var(--muted);letter-spacing:0.08em;margin-bottom:0.8rem;">DEMO A — PASSWORD STRENGTH ANALYSER</p>
+          <div class="pw-demo">
+            <div class="pw-input-wrap">
+              <input class="pw-input" type="password" id="pwInput" placeholder="Type a password…" oninput="analysePassword(this.value)">
+              <button class="pw-toggle" onclick="togglePw()" id="pwToggleBtn">👁</button>
+            </div>
+            <div class="pw-bars" id="pwBars">
+              <div class="pw-bar" id="pb1"></div>
+              <div class="pw-bar" id="pb2"></div>
+              <div class="pw-bar" id="pb3"></div>
+              <div class="pw-bar" id="pb4"></div>
+            </div>
+            <div class="pw-label" id="pwLabel" style="color:var(--muted);">Enter a password to analyse</div>
+            <div class="pw-checks">
+              <div class="pw-check" id="chkLen"><div class="pw-check-dot"></div>8+ characters</div>
+              <div class="pw-check" id="chkUpper"><div class="pw-check-dot"></div>Uppercase letter</div>
+              <div class="pw-check" id="chkLower"><div class="pw-check-dot"></div>Lowercase letter</div>
+              <div class="pw-check" id="chkNum"><div class="pw-check-dot"></div>Number</div>
+              <div class="pw-check" id="chkSym"><div class="pw-check-dot"></div>Symbol (!@#$…)</div>
+              <div class="pw-check" id="chkLong"><div class="pw-check-dot"></div>12+ characters</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Regex Tester -->
+        <div>
+          <p style="font-family:'Syne Mono',monospace;font-size:0.72rem;color:var(--muted);letter-spacing:0.08em;margin-bottom:0.8rem;">DEMO B — LIVE REGEX TESTER</p>
+          <div class="regex-demo">
+            <div class="regex-toolbar">
+              <button class="rx-preset active" onclick="setPreset('email', this)">Email</button>
+              <button class="rx-preset" onclick="setPreset('phone', this)">Phone</button>
+              <button class="rx-preset" onclick="setPreset('url', this)">URL</button>
+              <button class="rx-preset" onclick="setPreset('date', this)">Date</button>
+              <button class="rx-preset" onclick="setPreset('hex', this)">Hex colour</button>
+            </div>
+            <div class="regex-body">
+              <div class="regex-row">
+                <div>
+                  <div class="rx-label">PATTERN</div>
+                  <input class="rx-input" id="rxPattern" oninput="runRegex()" value="[\w.-]+@[\w.-]+\.\w{2,}">
+                </div>
+                <div>
+                  <div class="rx-label">FLAGS</div>
+                  <input class="rx-input" id="rxFlags" oninput="runRegex()" value="gi" style="max-width:80px;">
+                </div>
+              </div>
+              <div class="rx-label">TEST STRING</div>
+              <textarea class="rx-input" id="rxInput" rows="3" oninput="runRegex()" style="resize:vertical;">Send invoices to billing@example.com and support@mysite.org — NOT this: bademail@</textarea>
+              <div class="rx-label" style="margin-top:0.8rem;">MATCHES HIGHLIGHTED</div>
+              <div class="rx-output" id="rxOutput"></div>
+              <div class="rx-stats">
+                <div class="rx-stat">Matches: <span id="rxCount">0</span></div>
+                <div class="rx-stat">Status: <span id="rxStatus">—</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOPIC 07: Bubble Sort Visualiser -->
+    <div class="block fade-in">
+      <div class="topic-header">
+        <span class="topic-num">DEMO 01</span>
+        <h2>Bubble Sort Algorithm Visualiser</h2>
+      </div>
+      <div class="def-box">
+        <p class="def-label">What this demonstrates</p>
+        <p><strong>Bubble Sort</strong> is a classic algorithm that repeatedly compares adjacent array elements and swaps them if they're out of order. This visualiser shows JavaScript controlling DOM elements in real time using <code>async/await</code> with <code>setTimeout</code> delays — making the algorithm's steps visible and understandable.</p>
+      </div>
+      <div class="demo-panel">
+        <div class="demo-panel-header"><div class="demo-dot"></div><span class="demo-label">Live — Bubble Sort Visualiser</span></div>
+        <div class="demo-body">
+          <div id="sort-bars" style="display:flex;align-items:flex-end;gap:3px;height:180px;margin-bottom:1.2rem;padding-bottom:4px;border-bottom:1px solid var(--border);"></div>
+          <div style="display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;">
+            <button class="arch-btn" onclick="startSort()" id="sort-btn">▶ Start Sort</button>
+            <button onclick="resetSort()" style="background:var(--tag-bg);border:1px solid var(--border2);border-radius:6px;padding:7px 16px;color:var(--ink2);cursor:pointer;font-size:0.8rem;">↺ Randomise</button>
+            <label style="font-family:var(--font-mono);font-size:0.68rem;color:var(--muted);display:flex;align-items:center;gap:8px;">
+              SPEED <input type="range" min="20" max="400" value="120" id="sort-speed" style="width:90px;" oninput="document.getElementById('spd-lbl').textContent=this.value+'ms'"/>
+              <span id="spd-lbl" style="font-family:var(--font-mono);font-size:0.68rem;color:var(--muted);">120ms</span>
+            </label>
+            <span id="sort-info" style="margin-left:auto;font-family:var(--font-mono);font-size:0.68rem;color:var(--muted);">Comparisons: 0 | Swaps: 0</span>
+          </div>
+          <div style="display:flex;gap:1.5rem;margin-top:0.75rem;">
+            <span style="font-family:var(--font-mono);font-size:0.65rem;color:var(--muted);display:flex;align-items:center;gap:5px;"><span style="width:10px;height:10px;background:rgba(255,189,46,0.7);border-radius:2px;display:inline-block;"></span>Comparing</span>
+            <span style="font-family:var(--font-mono);font-size:0.65rem;color:var(--muted);display:flex;align-items:center;gap:5px;"><span style="width:10px;height:10px;background:rgba(255,107,107,0.7);border-radius:2px;display:inline-block;"></span>Swapping</span>
+            <span style="font-family:var(--font-mono);font-size:0.65rem;color:var(--muted);display:flex;align-items:center;gap:5px;"><span style="width:10px;height:10px;background:rgba(0,229,160,0.7);border-radius:2px;display:inline-block;"></span>Sorted</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOPIC 08: Typing Speed Test -->
+    <div class="block fade-in">
+      <div class="topic-header">
+        <span class="topic-num">DEMO 02</span>
+        <h2>Real-Time Typing Speed Test</h2>
+      </div>
+      <div class="def-box">
+        <p class="def-label">What this demonstrates</p>
+        <p>This demo uses <strong>string comparison</strong>, <strong>event listeners</strong> (<code>oninput</code>), <strong>real-time DOM updates</strong>, and the <code>Date</code> object for timing. Every character you type is compared against the target string instantly — computing WPM, accuracy percentage, and per-character correctness without any server calls.</p>
+      </div>
+      <div class="demo-panel">
+        <div class="demo-panel-header"><div class="demo-dot"></div><span class="demo-label">Live — Typing Speed Test</span></div>
+        <div class="demo-body">
+          <div id="ts-prompt" style="font-family:var(--font-mono);font-size:0.92rem;line-height:1.9;padding:1.25rem;background:var(--surface2);border-radius:8px;border:1px solid var(--border);margin-bottom:1rem;min-height:72px;word-break:break-all;"></div>
+          <input type="text" id="ts-input" placeholder="Click here and start typing…" oninput="handleTyping()" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+            style="width:100%;background:transparent;border:1px solid var(--border2);border-radius:6px;padding:0.75rem 1rem;color:var(--ink);font-family:var(--font-mono);font-size:0.88rem;outline:none;transition:border-color 0.2s;"
+            onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border2)'"/>
+          <div style="display:flex;gap:2.5rem;margin-top:1.25rem;flex-wrap:wrap;align-items:center;">
+            <div style="text-align:center;"><span id="ts-wpm" style="font-family:var(--font-display);font-size:2rem;font-weight:500;color:var(--accent);display:block;line-height:1;">0</span><span style="font-family:var(--font-mono);font-size:0.58rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;">WPM</span></div>
+            <div style="text-align:center;"><span id="ts-acc" style="font-family:var(--font-display);font-size:2rem;font-weight:500;color:var(--accent3);display:block;line-height:1;">100</span><span style="font-family:var(--font-mono);font-size:0.58rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;">Accuracy %</span></div>
+            <div style="text-align:center;"><span id="ts-time" style="font-family:var(--font-display);font-size:2rem;font-weight:500;color:var(--accent2);display:block;line-height:1;">0</span><span style="font-family:var(--font-mono);font-size:0.58rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;">Seconds</span></div>
+            <button onclick="resetTyping()" style="margin-left:auto;background:var(--tag-bg);border:1px solid var(--border2);border-radius:6px;padding:7px 16px;color:var(--ink2);cursor:pointer;font-size:0.8rem;">↺ New Prompt</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOPIC 09: Pixel Art Maker -->
+    <div class="block fade-in">
+      <div class="topic-header">
+        <span class="topic-num">DEMO 03</span>
+        <h2>Pixel Art Maker</h2>
+      </div>
+      <div class="def-box">
+        <p class="def-label">What this demonstrates</p>
+        <p>A fully interactive canvas built with <strong>pure JavaScript</strong>. Demonstrates <strong>dynamic DOM generation</strong> (building a 20×14 grid of divs in code), <strong>mouse event handling</strong> (<code>mousedown</code>, <code>mouseover</code>, <code>mouseup</code>), <strong>2D array state management</strong>, and real-time colour manipulation — all without any canvas API or external library.</p>
+      </div>
+      <div class="demo-panel">
+        <div class="demo-panel-header"><div class="demo-dot"></div><span class="demo-label">Live — Pixel Art Maker</span></div>
+        <div class="demo-body">
+          <div style="display:flex;gap:0.75rem;align-items:center;flex-wrap:wrap;margin-bottom:1rem;">
+            <span style="font-family:var(--font-mono);font-size:0.65rem;color:var(--muted);">PALETTE:</span>
+            <div id="px-palette" style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;"></div>
+            <div style="display:flex;align-items:center;gap:6px;margin-left:0.5rem;">
+              <span style="font-family:var(--font-mono);font-size:0.65rem;color:var(--muted);">CUSTOM:</span>
+              <input type="color" id="px-custom" value="#5b8cff" style="width:28px;height:28px;border:none;border-radius:4px;cursor:pointer;" oninput="pxSetColor(this.value)"/>
+            </div>
+            <button onclick="pxClear()" style="margin-left:auto;background:var(--tag-bg);border:1px solid var(--border2);border-radius:6px;padding:5px 14px;color:var(--ink2);cursor:pointer;font-size:0.78rem;">🗑 Clear</button>
+            <button onclick="pxToggleEraser()" id="px-eraser-btn" style="background:var(--tag-bg);border:1px solid var(--border2);border-radius:6px;padding:5px 14px;color:var(--ink2);cursor:pointer;font-size:0.78rem;">◻ Eraser</button>
+          </div>
+          <div id="px-grid" style="display:inline-grid;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:4px;cursor:crosshair;user-select:none;"></div>
+          <p style="margin-top:0.75rem;font-family:var(--font-mono);font-size:0.65rem;color:var(--muted);">Click and drag to draw · Toggle eraser to remove colours</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOPIC 10: Live JSON Formatter -->
+    <div class="block fade-in">
+      <div class="topic-header">
+        <span class="topic-num">DEMO 04</span>
+        <h2>Live JSON Formatter &amp; Validator</h2>
+      </div>
+      <div class="def-box">
+        <p class="def-label">What this demonstrates</p>
+        <p>This tool uses <code>JSON.parse()</code> inside a <code>try/catch</code> block to validate input, then recursively formats the parsed object with <strong>syntax highlighting</strong> applied by the JavaScript itself — not a library. It demonstrates <strong>error handling</strong>, <strong>recursive functions</strong>, <strong>template literals</strong>, and <strong>real-time DOM manipulation</strong>.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--border);border-radius:12px;overflow:hidden;margin:1.4rem 0;" class="json-fmt-wrap" id="json-fmt-wrap">
+        <div>
+          <div style="background:var(--surface2);border-bottom:1px solid var(--border);border-right:1px solid var(--border);padding:8px 14px;font-family:var(--font-mono);font-size:0.6rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;">INPUT — Raw JSON</div>
+          <textarea id="jf-input" oninput="fmtJSON()" spellcheck="false" style="width:100%;min-height:260px;background:var(--code-bg);color:#e6edf3;font-family:var(--font-mono);font-size:0.77rem;line-height:1.8;padding:1.2rem;border:none;border-right:1px solid var(--border);outline:none;resize:vertical;">{
+  "student": {
+    "name": "Brijesh Gurung",
+    "age": 21,
+    "enrolled": true,
+    "modules": ["HTML","CSS","JavaScript","PHP"],
+    "grade": 87.5,
+    "address": null
+  }
+}</textarea>
+        </div>
+        <div>
+          <div style="background:var(--surface2);border-bottom:1px solid var(--border);padding:8px 14px;font-family:var(--font-mono);font-size:0.6rem;color:var(--accent3);letter-spacing:0.1em;text-transform:uppercase;">OUTPUT — Formatted &amp; Highlighted</div>
+          <div id="jf-output" style="background:var(--code-bg);padding:1.2rem;font-family:var(--font-mono);font-size:0.77rem;line-height:1.8;min-height:260px;overflow:auto;white-space:pre;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Page Nav -->
+    <nav class="page-nav">
+      <a href="bootstrap.html" class="pnav-btn prev"><span class="pn-dir">← Prev</span><span class="pn-label">Bootstrap</span></a>
+      <a href="index.html" class="pnav-btn next"><span class="pn-dir">Back to Start →</span><span class="pn-label">Home</span></a>
+    </nav>
+
+  </div><!-- /content -->
+</div><!-- /main-wrap -->
+
+<script>
+/* ── Theme & Nav ── */
+(function(){
+  var t=document.getElementById('themeToggle');
+  function apply(s){ document.documentElement.setAttribute('data-theme',s); localStorage.setItem('theme',s); }
+  t.addEventListener('click',function(){ apply(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark'); });
+  var h=document.getElementById('hamburger'), n=document.getElementById('siteNav'), b=document.getElementById('navBackdrop');
+  h.addEventListener('click',function(){ n.classList.toggle('open'); b.classList.toggle('show'); });
+  b.addEventListener('click',function(){ n.classList.remove('open'); b.classList.remove('open'); });
+})();
+
+/* ── Fade-in ── */
+(function(){
+  var obs=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  },{threshold:0.08});
+  document.querySelectorAll('.fade-in').forEach(function(el){ obs.observe(el); });
+})();
+
+/* ── Event Logger ── */
+var evtTarget = document.getElementById('evtTarget');
+var evtLog    = document.getElementById('evtLog');
+var evtCount  = 0;
+var firstEvt  = true;
+
+function logEvt(name, detail) {
+  if (firstEvt) { evtLog.innerHTML = ''; firstEvt = false; }
+  var now = new Date();
+  var t = now.getHours().toString().padStart(2,'0')+':'+now.getMinutes().toString().padStart(2,'0')+':'+now.getSeconds().toString().padStart(2,'0');
+  var item = document.createElement('div');
+  item.className = 'evt-log-item';
+  item.innerHTML = '<span class="evt-time">'+t+'</span><span class="evt-name">'+name+'</span><span class="evt-detail">'+detail+'</span>';
+  evtLog.insertBefore(item, evtLog.firstChild);
+  evtCount++;
+}
+
+function clearLog() { evtLog.innerHTML = '<div style="color:var(--muted);font-size:0.72rem;padding:0.5rem 0;">Log cleared.</div>'; firstEvt = true; evtCount = 0; }
+
+evtTarget.addEventListener('click',       function(e){ logEvt('click',       'x='+e.offsetX+' y='+e.offsetY); });
+evtTarget.addEventListener('dblclick',    function(e){ logEvt('dblclick',    'double-click detected'); });
+evtTarget.addEventListener('mouseenter',  function(e){ logEvt('mouseenter',  'mouse entered element'); });
+evtTarget.addEventListener('mouseleave',  function(e){ logEvt('mouseleave',  'mouse left element'); });
+evtTarget.addEventListener('mousemove',   (function(){
+  var last=0;
+  return function(e){ var now=Date.now(); if(now-last<300) return; last=now; logEvt('mousemove', 'x='+e.offsetX+' y='+e.offsetY); };
+})());
+evtTarget.addEventListener('contextmenu', function(e){ e.preventDefault(); logEvt('contextmenu', 'right-click (prevented default)'); });
+evtTarget.addEventListener('wheel',       (function(){
+  var last=0;
+  return function(e){ var now=Date.now(); if(now-last<300) return; last=now; logEvt('wheel', e.deltaY>0?'scroll down':'scroll up'); };
+})());
+
+/* ── Array Methods ── */
+var baseArr = [45, 78, 92, 33, 88, 61, 74, 55, 96, 40];
+
+function showArr(method, btn) {
+  document.querySelectorAll('.arr-btn').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+  var vis = document.getElementById('arrVis');
+  var resultCode = document.getElementById('arrResultCode');
+  var resultLabel = document.getElementById('arrResultLabel');
+  vis.innerHTML = '';
+
+  var items, code, label, cls;
+  switch(method) {
+    case 'original':
+      items = baseArr.slice();
+      cls = '';
+      label = 'Original array (10 items)';
+      code = 'const scores = [' + baseArr.join(', ') + '];';
+      break;
+    case 'filter':
+      items = baseArr.filter(function(n){ return n >= 60; });
+      cls = 'filtered';
+      label = '.filter(n => n >= 60) → ' + items.length + ' items pass';
+      code = 'scores.filter(n => n >= 60)\n// → [' + items.join(', ') + ']';
+      break;
+    case 'map':
+      items = baseArr.map(function(n){ return n * 2; });
+      cls = 'mapped';
+      label = '.map(n => n * 2) → each value doubled';
+      code = 'scores.map(n => n * 2)\n// → [' + items.join(', ') + ']';
+      break;
+    case 'sort':
+      items = baseArr.slice().sort(function(a,b){ return a-b; });
+      cls = 'highlight';
+      label = '.sort((a,b) => a-b) → ascending order';
+      code = 'scores.slice().sort((a, b) => a - b)\n// → [' + items.join(', ') + ']';
+      break;
+    case 'reverse':
+      items = baseArr.slice().sort(function(a,b){ return b-a; });
+      cls = 'highlight';
+      label = '.sort((a,b) => b-a) → descending order';
+      code = 'scores.slice().sort((a, b) => b - a)\n// → [' + items.join(', ') + ']';
+      break;
+    case 'find':
+      var found = baseArr.find(function(n){ return n > 80; });
+      items = [found];
+      cls = 'filtered';
+      label = '.find(n => n > 80) → first match only';
+      code = 'scores.find(n => n > 80)\n// → ' + found;
+      break;
+  }
+
+  items.forEach(function(n){
+    var d = document.createElement('div');
+    d.className = 'arr-item' + (cls ? ' '+cls : '');
+    d.textContent = n;
+    vis.appendChild(d);
+  });
+
+  resultLabel.textContent = label;
+  resultCode.textContent = code;
+}
+
+showArr('original', document.querySelector('.arr-btn'));
+
+/* ── Closures ── */
+function makeCounter() {
+  var count = 0;
+  return {
+    inc:   function(){ return ++count; },
+    dec:   function(){ return --count; },
+    reset: function(){ count = 0; return count; },
+    val:   function(){ return count; }
+  };
+}
+var cA = makeCounter();
+var cB = makeCounter();
+
+function opCounter(which, op) {
+  var c = which === 'A' ? cA : cB;
+  var el = document.getElementById('cnt'+which);
+  if (op === 'inc')   el.textContent = c.inc();
+  if (op === 'dec')   el.textContent = c.dec();
+  if (op === 'reset') el.textContent = c.reset();
+  document.getElementById('scopeCount').textContent = cA.val();
+}
+
+/* ── Fetch Demo ── */
+var currentEndpoint = 'users/1';
+
+function setFetchEndpoint(ep, btn) {
+  currentEndpoint = ep;
+  document.getElementById('fetchUrl').value = 'https://jsonplaceholder.typicode.com/'+ep;
+  document.querySelectorAll('.fetch-toolbar ~ div .rx-preset').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+  updateFetchCode(ep);
+}
+
+function updateFetchCode(ep) {
+  var c = document.getElementById('fetchCode');
+  c.innerHTML =
+    '<span style="color:#c792ea">async</span> <span style="color:#82aaff">function</span> getData() {\n' +
+    '  <span style="color:#c792ea">const</span> res = <span style="color:#c792ea">await</span> <span style="color:#82aaff">fetch</span>(\n' +
+    '    <span style="color:#c3e88d">\'https://jsonplaceholder\n    .typicode.com/' + ep + '\'</span>\n' +
+    '  );\n' +
+    '  <span style="color:#c792ea">const</span> data = <span style="color:#c792ea">await</span> res.<span style="color:#82aaff">json</span>();\n' +
+    '  console.<span style="color:#82aaff">log</span>(data);\n' +
+    '}';
+}
+
+function syntaxHighlightJSON(json) {
+  return json
+    .replace(/("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g, function(m) {
+      if (/^"/.test(m)) {
+        if (/:$/.test(m)) return '<span class="j-key">'+m+'</span>';
+        return '<span class="j-str">'+m+'</span>';
+      }
+      if (/true|false/.test(m)) return '<span class="j-bool">'+m+'</span>';
+      if (/null/.test(m))       return '<span class="j-null">'+m+'</span>';
+      return '<span class="j-num">'+m+'</span>';
+    });
+}
+
+async function runFetch() {
+  var btn = document.getElementById('fetchRunBtn');
+  var resultEl = document.getElementById('fetchResult');
+  var statusEl = document.getElementById('fetchStatusWrap');
+  btn.disabled = true;
+  resultEl.innerHTML = '<span class="status-badge status-wait">⏳ Fetching…</span>';
+  statusEl.innerHTML = '';
+  try {
+    var url = 'https://jsonplaceholder.typicode.com/' + currentEndpoint;
+    var res = await fetch(url);
+    var data = await res.json();
+    statusEl.innerHTML = '<span class="status-badge status-ok">✓ 200 OK</span>';
+    resultEl.innerHTML = syntaxHighlightJSON(JSON.stringify(data, null, 2));
+  } catch(err) {
+    statusEl.innerHTML = '<span class="status-badge status-err">✕ Error</span>';
+    resultEl.textContent = err.message;
+  }
+  btn.disabled = false;
+}
+
+updateFetchCode('users/1');
+
+/* ── Password Strength ── */
+function analysePassword(pw) {
+  var chkLen   = pw.length >= 8;
+  var chkUpper = /[A-Z]/.test(pw);
+  var chkLower = /[a-z]/.test(pw);
+  var chkNum   = /[0-9]/.test(pw);
+  var chkSym   = /[^A-Za-z0-9]/.test(pw);
+  var chkLong  = pw.length >= 12;
+
+  var score = [chkLen, chkUpper, chkLower, chkNum, chkSym, chkLong].filter(Boolean).length;
+
+  var checks = { chkLen: chkLen, chkUpper: chkUpper, chkLower: chkLower, chkNum: chkNum, chkSym: chkSym, chkLong: chkLong };
+  for (var id in checks) {
+    var el = document.getElementById(id);
+    if (checks[id]) el.classList.add('pass'); else el.classList.remove('pass');
+  }
+
+  var bars = ['pb1','pb2','pb3','pb4'];
+  var colours, label, labelColour;
+
+  if (!pw.length) {
+    bars.forEach(function(id){ document.getElementById(id).style.background = 'var(--border2)'; });
+    document.getElementById('pwLabel').style.color = 'var(--muted)';
+    document.getElementById('pwLabel').textContent = 'Enter a password to analyse';
+    return;
+  }
+
+  if (score <= 2) {
+    colours = ['#ff6b6b','var(--border2)','var(--border2)','var(--border2)'];
+    label = '🔴 Very Weak'; labelColour = '#ff6b6b';
+  } else if (score === 3) {
+    colours = ['#ff9cac','#ff9cac','var(--border2)','var(--border2)'];
+    label = '🟠 Weak'; labelColour = '#ff9cac';
+  } else if (score === 4) {
+    colours = ['#f7c948','#f7c948','#f7c948','var(--border2)'];
+    label = '🟡 Moderate'; labelColour = '#f7c948';
+  } else if (score === 5) {
+    colours = ['#00e5a0','#00e5a0','#00e5a0','#00e5a0'];
+    label = '🟢 Strong'; labelColour = '#00e5a0';
+  } else {
+    colours = ['#5b8cff','#5b8cff','#5b8cff','#5b8cff'];
+    label = '💎 Very Strong'; labelColour = '#5b8cff';
+  }
+
+  bars.forEach(function(id, i){ document.getElementById(id).style.background = colours[i]; });
+  document.getElementById('pwLabel').textContent = label;
+  document.getElementById('pwLabel').style.color = labelColour;
+}
+
+function togglePw() {
+  var input = document.getElementById('pwInput');
+  input.type = input.type === 'password' ? 'text' : 'password';
+}
+
+/* ── Regex Tester ── */
+var presets = {
+  email: { pattern: '[\\w.-]+@[\\w.-]+\\.\\w{2,}', flags: 'gi', test: 'Send invoices to billing@example.com and support@mysite.org — NOT this: bademail@' },
+  phone: { pattern: '(\\+?\\d{1,3}[-.\\s]?)?\\(?\\d{3}\\)?[-.\\s]?\\d{3}[-.\\s]?\\d{4}', flags: 'g', test: 'Call us: +1-800-555-1234 or (044) 555 6789. Not a number: 123-45' },
+  url:   { pattern: 'https?:\\/\\/(www\\.)?[-\\w@:%+~#=]{2,256}\\.[a-z]{2,}\\b([-\\w@:%+.~#?&/=]*)', flags: 'gi', test: 'Visit https://example.com or http://www.test.org/path?q=1 — not: ftp://old.protocol' },
+  date:  { pattern: '\\b(\\d{1,2}[\\/\\-.]\\d{1,2}[\\/\\-.]\\d{2,4}|\\d{4}-\\d{2}-\\d{2})\\b', flags: 'g', test: 'Dates: 2024-03-15, 15/03/2024, 3-15-24. Not a date: 99/99/9999 or just 2024' },
+  hex:   { pattern: '#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})\\b', flags: 'gi', test: 'Colors: #5b8cff, #ff6b6b, #0e5, #FFFFFF. Invalid: #GGGG or #12345' }
+};
+
+function setPreset(name, btn) {
+  var p = presets[name];
+  document.getElementById('rxPattern').value = p.pattern;
+  document.getElementById('rxFlags').value = p.flags;
+  document.getElementById('rxInput').value = p.test;
+  document.querySelectorAll('.rx-preset').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+  runRegex();
+}
+
+function runRegex() {
+  var patternStr = document.getElementById('rxPattern').value;
+  var flags = document.getElementById('rxFlags').value;
+  var input = document.getElementById('rxInput').value;
+  var output = document.getElementById('rxOutput');
+  var countEl = document.getElementById('rxCount');
+  var statusEl = document.getElementById('rxStatus');
+  var patternInput = document.getElementById('rxPattern');
+
+  try {
+    var rx = new RegExp(patternStr, flags);
+    patternInput.classList.remove('error');
+
+    var matches = [];
+    var escaped = input.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    var highlighted = escaped.replace(new RegExp(patternStr, flags), function(m) {
+      matches.push(m);
+      return '<span class="rx-match">'+m+'</span>';
+    });
+
+    output.innerHTML = highlighted;
+    countEl.textContent = matches.length;
+    statusEl.style.color = matches.length > 0 ? 'var(--accent3)' : 'var(--accent2)';
+    statusEl.textContent = matches.length > 0 ? 'Match found' : 'No match';
+  } catch(e) {
+    patternInput.classList.add('error');
+    output.textContent = 'Invalid regex: ' + e.message;
+    countEl.textContent = '0';
+    statusEl.textContent = 'Invalid regex';
+  }
+}
+
+/* ══════════════════════════════════
+   DEMO 01 — BUBBLE SORT VISUALISER
+══════════════════════════════════ */
+var sortArr = [], isSorting = false, sortCmps = 0, sortSwaps = 0;
+function genRandom(){ return Array.from({length:28},()=>Math.floor(Math.random()*88)+10); }
+function renderBars(arr, hi){ 
+  var c=document.getElementById('sort-bars'); c.innerHTML='';
+  arr.forEach(function(v,i){
+    var b=document.createElement('div');
+    b.style.cssText='flex:1;min-width:6px;border-radius:2px 2px 0 0;transition:height 0.08s ease,background 0.08s ease;';
+    b.style.height=(v*1.8)+'px';
+    b.style.background=hi&&hi.sorted&&hi.sorted.includes(i)?'rgba(0,229,160,0.75)':hi&&hi.swapping&&hi.swapping.includes(i)?'rgba(255,107,107,0.8)':hi&&hi.comparing&&hi.comparing.includes(i)?'rgba(255,189,46,0.75)':'rgba(91,140,255,0.4)';
+    b.style.border='1px solid '+(hi&&hi.sorted&&hi.sorted.includes(i)?'rgba(0,229,160,0.9)':hi&&hi.swapping&&hi.swapping.includes(i)?'rgba(255,107,107,1)':hi&&hi.comparing&&hi.comparing.includes(i)?'rgba(255,189,46,0.9)':'rgba(91,140,255,0.6)');
+    c.appendChild(b);
+  });
+}
+function resetSort(){ if(isSorting)return; sortArr=genRandom(); sortCmps=0; sortSwaps=0; renderBars(sortArr); document.getElementById('sort-info').textContent='Comparisons: 0 | Swaps: 0'; document.getElementById('sort-btn').disabled=false; document.getElementById('sort-btn').textContent='▶ Start Sort'; }
+function sleep(ms){ return new Promise(function(r){setTimeout(r,ms);}); }
+async function startSort(){
+  if(isSorting)return; isSorting=true;
+  document.getElementById('sort-btn').disabled=true;
+  document.getElementById('sort-btn').textContent='⏳ Sorting…';
+  var arr=sortArr.slice(), n=arr.length, sorted=[];
+  for(var i=0;i<n-1;i++){
+    for(var j=0;j<n-i-1;j++){
+      var delay=parseInt(document.getElementById('sort-speed').value);
+      sortCmps++;
+      renderBars(arr,{comparing:[j,j+1],sorted:sorted.slice()});
+      document.getElementById('sort-info').textContent='Comparisons: '+sortCmps+' | Swaps: '+sortSwaps;
+      await sleep(delay);
+      if(arr[j]>arr[j+1]){ sortSwaps++; var tmp=arr[j]; arr[j]=arr[j+1]; arr[j+1]=tmp; renderBars(arr,{swapping:[j,j+1],sorted:sorted.slice()}); await sleep(delay); }
+    }
+    sorted.push(n-1-i);
+    renderBars(arr,{sorted:sorted.slice()});
+  }
+  sorted.push(0);
+  renderBars(arr,{sorted:arr.map(function(_,i){return i;})});
+  document.getElementById('sort-btn').textContent='✓ Done!';
+  isSorting=false; sortArr=arr;
+}
+resetSort();
+
+/* ══════════════════════════════════
+   DEMO 02 — TYPING SPEED TEST
+══════════════════════════════════ */
+var tsPrompts=[
+  "Full stack development means mastering both the client side and the server side of every web application.",
+  "PHP processes forms, communicates with databases, and generates dynamic HTML responses on the server.",
+  "Semantic HTML makes your code readable by both humans and machines like search engines and screen readers.",
+  "CSS transforms the raw structure of HTML into a visually rich, animated, and responsive user experience.",
+  "JavaScript is the only programming language that runs natively inside every modern web browser."
+];
+var tsText='', tsStart=null, tsTimer=null, tsTotal=0, tsErrors=0;
+function initTyping(){
+  tsText=tsPrompts[Math.floor(Math.random()*tsPrompts.length)];
+  tsTotal=0; tsErrors=0; tsStart=null; clearInterval(tsTimer);
+  document.getElementById('ts-input').value='';
+  document.getElementById('ts-input').disabled=false;
+  document.getElementById('ts-wpm').textContent='0';
+  document.getElementById('ts-acc').textContent='100';
+  document.getElementById('ts-time').textContent='0';
+  renderTsPrompt();
+}
+function renderTsPrompt(){
+  var inp=document.getElementById('ts-input').value;
+  var html=tsText.split('').map(function(ch,i){
+    var cls='';
+    if(i<inp.length) cls=inp[i]===ch?'style="color:var(--accent3)"':'style="color:var(--accent2);background:rgba(255,107,107,0.15);border-radius:2px;"';
+    else if(i===inp.length) cls='style="border-left:2px solid var(--accent);margin-left:-2px;"';
+    else cls='style="color:var(--muted)"';
+    return '<span '+cls+'>'+( ch===' '?'&nbsp;':ch)+'</span>';
+  }).join('');
+  document.getElementById('ts-prompt').innerHTML=html;
+}
+function handleTyping(){
+  var inp=document.getElementById('ts-input').value;
+  if(!tsStart&&inp.length>0){ tsStart=Date.now(); tsTimer=setInterval(function(){ document.getElementById('ts-time').textContent=Math.floor((Date.now()-tsStart)/1000); },500); }
+  tsTotal=inp.length; tsErrors=0;
+  for(var i=0;i<inp.length;i++){ if(i<tsText.length&&inp[i]!==tsText[i]) tsErrors++; }
+  var mins=(Date.now()-tsStart)/60000||0.001;
+  var wpm=Math.round(inp.trim().split(/\s+/).length/mins);
+  var acc=tsTotal>0?Math.max(0,Math.round(((tsTotal-tsErrors)/tsTotal)*100)):100;
+  document.getElementById('ts-wpm').textContent=wpm;
+  document.getElementById('ts-acc').textContent=acc;
+  renderTsPrompt();
+  if(inp===tsText){ clearInterval(tsTimer); document.getElementById('ts-input').disabled=true; document.getElementById('ts-prompt').innerHTML+='\n<span style="color:var(--accent3);font-size:0.8rem;">✓ Complete! Click ↺ New Prompt to try again.</span>'; }
+}
+function resetTyping(){ initTyping(); }
+initTyping();
+
+/* ══════════════════════════════════
+   DEMO 03 — PIXEL ART MAKER
+══════════════════════════════════ */
+var PX_COLS=20,PX_ROWS=14;
+var pxPalette=['#00e5a0','#5b8cff','#ff6b6b','#ffbd2e','#a78bfa','#f97316','#ec4899','#ffffff','#374151','#0a0b0e'];
+var pxColor=pxPalette[0], pxErasing=false, pxDrawing=false;
+var pxState=Array.from({length:PX_ROWS},function(){return Array(PX_COLS).fill('');});
+function buildPxPalette(){
+  var p=document.getElementById('px-palette'); p.innerHTML='';
+  pxPalette.forEach(function(c){
+    var sw=document.createElement('div');
+    sw.style.cssText='width:26px;height:26px;border-radius:5px;background:'+c+';cursor:pointer;border:2px solid '+(c===pxColor?'#fff':'transparent')+';transition:transform 0.15s;';
+    sw.title=c;
+    sw.onmouseenter=function(){this.style.transform='scale(1.15)';};
+    sw.onmouseleave=function(){this.style.transform='scale(1)';};
+    sw.onclick=function(){pxSetColor(c); pxErasing=false; document.getElementById('px-eraser-btn').style.borderColor='var(--border2)';};
+    p.appendChild(sw);
+  });
+}
+function pxSetColor(c){ pxColor=c; pxErasing=false; buildPxPalette(); document.getElementById('px-custom').value=c; }
+function pxToggleEraser(){ pxErasing=!pxErasing; document.getElementById('px-eraser-btn').style.borderColor=pxErasing?'var(--accent)':'var(--border2)'; }
+function buildPxGrid(){
+  var g=document.getElementById('px-grid');
+  g.style.gridTemplateColumns='repeat('+PX_COLS+',22px)';
+  g.style.gridTemplateRows='repeat('+PX_ROWS+',22px)';
+  g.innerHTML='';
+  for(var r=0;r<PX_ROWS;r++) for(var c=0;c<PX_COLS;c++){
+    (function(row,col){
+      var cell=document.createElement('div');
+      cell.style.cssText='width:22px;height:22px;background:'+(pxState[row][col]||'var(--surface2)')+';transition:background 0.05s;';
+      cell.onmousedown=function(){ pxDrawing=true; pxPaint(cell,row,col); };
+      cell.onmouseover=function(){ if(pxDrawing) pxPaint(cell,row,col); };
+      cell.onmouseenter=function(){ this.style.opacity='0.85'; };
+      cell.onmouseleave=function(){ this.style.opacity='1'; };
+      g.appendChild(cell);
+    })(r,c);
+  }
+  document.addEventListener('mouseup',function(){pxDrawing=false;});
+}
+function pxPaint(cell,r,c){ pxState[r][c]=pxErasing?'':pxColor; cell.style.background=pxErasing?'var(--surface2)':pxColor; }
+function pxClear(){ pxState=Array.from({length:PX_ROWS},function(){return Array(PX_COLS).fill('');}); document.querySelectorAll('#px-grid div').forEach(function(c){c.style.background='var(--surface2)';}); }
+buildPxPalette();
+buildPxGrid();
+
+/* ══════════════════════════════════
+   DEMO 04 — JSON FORMATTER
+══════════════════════════════════ */
+function jfHighlight(val,indent){
+  if(val===null) return '<span style="color:#546e7a">null</span>';
+  if(typeof val==='boolean') return '<span style="color:#c792ea">'+val+'</span>';
+  if(typeof val==='number')  return '<span style="color:#f78c6c">'+val+'</span>';
+  if(typeof val==='string')  return '<span style="color:#c3e88d">"'+val.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+'"</span>';
+  var pad='  '.repeat(indent), padIn='  '.repeat(indent+1);
+  if(Array.isArray(val)){
+    if(!val.length) return '[]';
+    return '[\n'+val.map(function(v){return padIn+jfHighlight(v,indent+1);}).join(',\n')+'\n'+pad+']';
+  }
+  var keys=Object.keys(val);
+  if(!keys.length) return '{}';
+  return '{\n'+keys.map(function(k){return padIn+'<span style="color:#82aaff">"'+k+'"</span>: '+jfHighlight(val[k],indent+1);}).join(',\n')+'\n'+pad+'}';
+}
+function fmtJSON(){
+  var inp=document.getElementById('jf-input').value;
+  var out=document.getElementById('jf-output');
+  if(!inp.trim()){out.innerHTML='<span style="color:var(--muted)">// output appears here</span>';return;}
+  try{ out.innerHTML=jfHighlight(JSON.parse(inp),0); }
+  catch(e){ out.innerHTML='<span style="color:var(--accent2)">✗ Invalid JSON\n\n'+e.message+'</span>'; }
+}
+fmtJSON();
+
+</script>
+</body>
+</html>

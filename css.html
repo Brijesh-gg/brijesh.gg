@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS — Brijesh Gurung ePortfolio</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+/* Box model interactive */
+.boxmodel-demo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin: 1.4rem 0;
+  min-height: 260px;
+}
+.bm-margin { background: rgba(255,180,50,0.15); border: 2px dashed rgba(255,180,50,0.5); padding: 20px; border-radius: 8px; position: relative; text-align: center; }
+.bm-border { background: rgba(91,140,255,0.15); border: 8px solid rgba(91,140,255,0.5); padding: 16px; border-radius: 4px; position: relative; }
+.bm-padding { background: rgba(0,229,160,0.1); border: 2px dashed rgba(0,229,160,0.4); padding: 16px; border-radius: 2px; }
+.bm-content { background: rgba(255,107,107,0.15); border: 1px solid rgba(255,107,107,0.4); padding: 12px 20px; border-radius: 2px; font-family:'Syne Mono',monospace; font-size: 0.72rem; color: var(--ink2); }
+.bm-label {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  position: absolute;
+  top: 2px; left: 6px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.bm-margin .bm-label { color: rgba(255,180,50,0.9); }
+.bm-border .bm-label { color: rgba(91,140,255,0.9); }
+.bm-padding .bm-label { color: rgba(0,229,160,0.9); }
+ 
+/* Box model sliders */
+.bm-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.8rem; margin: 1.2rem 0; }
+.bm-ctrl { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; }
+.bm-ctrl label { font-size: 0.78rem; font-weight: 700; display: block; margin-bottom: 6px; }
+.bm-ctrl input[type=range] { width: 100%; accent-color: var(--accent); }
+.bm-ctrl .val { font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent); }
+ 
+/* Flexbox playground */
+.flex-playground {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 1.4rem 0;
+}
+.flex-controls {
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+  padding: 1rem 1.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.flex-ctrl-group { display: flex; flex-direction: column; gap: 3px; }
+.flex-ctrl-group label { font-size: 0.68rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+.flex-ctrl-group select {
+  background: var(--tag-bg);
+  border: 1px solid var(--border2);
+  color: var(--ink);
+  padding: 4px 8px;
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  outline: none;
+  cursor: pointer;
+}
+.flex-stage {
+  padding: 1.5rem;
+  min-height: 160px;
+  display: flex;
+  gap: 8px;
+  transition: all 0.3s ease;
+  flex-wrap: wrap;
+}
+.flex-item {
+  background: linear-gradient(135deg, var(--accent), var(--accent3));
+  border-radius: 6px;
+  padding: 14px 18px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #fff;
+  font-weight: 700;
+  min-width: 60px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+.flex-item:nth-child(2) { background: linear-gradient(135deg, var(--accent2), #ff9f4a); }
+.flex-item:nth-child(3) { background: linear-gradient(135deg, #c792ea, #82aaff); }
+.flex-item:nth-child(4) { background: linear-gradient(135deg, #00e5a0, #00bcd4); }
+.flex-item:nth-child(5) { background: linear-gradient(135deg, #ffcb6b, #ff9f4a); }
+ 
+/* CSS Custom Properties demo */
+.var-demo {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 1.4rem 0;
+}
+.var-controls {
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+  padding: 1rem 1.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  align-items: center;
+}
+.var-ctrl { display: flex; flex-direction: column; gap: 3px; }
+.var-ctrl label { font-size: 0.68rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; }
+.var-ctrl input[type=color] { width: 44px; height: 28px; border: 1px solid var(--border2); border-radius: 4px; background: transparent; cursor: pointer; }
+.var-ctrl input[type=range] { accent-color: var(--accent); width: 100px; }
+.var-stage {
+  padding: 2rem;
+  text-align: center;
+}
+#varCard {
+  display: inline-block;
+  padding: 28px 40px;
+  border-radius: 12px;
+  transition: all 0.2s;
+}
+#varCard h3 { font-size: 1.2rem; margin-bottom: 0.4rem; }
+#varCard p { font-size: 0.85rem; opacity: 0.8; }
+ 
+/* Grid visualizer */
+.grid-demo {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 1.4rem 0;
+}
+.grid-controls {
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+  padding: 1rem 1.4rem;
+  display: flex;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.grid-stage { padding: 1.4rem; }
+.grid-container {
+  display: grid;
+  gap: 8px;
+  transition: all 0.3s;
+}
+.grid-cell {
+  background: linear-gradient(135deg, rgba(91,140,255,0.2), rgba(0,229,160,0.2));
+  border: 1px solid rgba(91,140,255,0.3);
+  border-radius: 6px;
+  padding: 16px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+ 
+/* Specificity calculator */
+.spec-calc {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.4rem;
+  margin: 1.4rem 0;
+}
+.spec-input {
+  width: 100%;
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  color: var(--ink);
+  outline: none;
+  margin-bottom: 1rem;
+  transition: border-color 0.2s;
+}
+.spec-input:focus { border-color: var(--accent); }
+.spec-result {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.spec-col { text-align: center; }
+.spec-num {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 300;
+  line-height: 1;
+  display: block;
+}
+.spec-col:nth-child(1) .spec-num { color: var(--accent2); }
+.spec-col:nth-child(2) .spec-num { color: var(--accent); }
+.spec-col:nth-child(3) .spec-num { color: var(--accent3); }
+.spec-lbl { font-family:'Syne Mono',monospace; font-size: 0.6rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; display: block; margin-top: 2px; }
+.spec-score { font-family:'Syne Mono',monospace; font-size: 1rem; color: var(--accent); background: var(--glow); border: 1px solid rgba(91,140,255,0.2); padding: 8px 16px; border-radius: 6px; margin-left: auto; }
+</style>
+</head>
+<body>
+ 
+<nav class="site-nav" id="siteNav">
+  <div class="nav-top">
+    <a href="index.html" class="nav-logo">Brijesh<span>.</span>Gurung</a>
+    <p class="nav-tagline">Full Stack ePortfolio</p>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html"><span class="nav-icon">⌂</span>Home</a></li>
+    <li><a href="fullstack.html"><span class="nav-icon">⬡</span>Full Stack</a></li>
+    <li><a href="html.html"><span class="nav-icon">◈</span>HTML</a></li>
+    <li><a href="css.html" class="active"><span class="nav-icon">◉</span>CSS</a></li>
+    <li><a href="bootstrap.html"><span class="nav-icon">⬟</span>Bootstrap</a></li>
+    <li><a href="javascript.html"><span class="nav-icon">◈</span>JavaScript</a></li>
+  </ul>
+  <div class="nav-bottom">
+    <span class="nav-status" style="display:none;"></span>
+    <button class="theme-toggle" id="themeToggle"><span class="icon-light">☀️</span><span class="icon-dark">🌙</span></button>
+  </div>
+</nav>
+<button class="nav-hamburger" id="hamburger">☰</button>
+<div class="nav-backdrop" id="navBackdrop"></div>
+ 
+<div class="main-wrap">
+ 
+  <div class="page-hero">
+    <div class="page-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1523437113738-bbd3cc89fb19?w=1600&q=75')"></div>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <p class="page-label">03 — Styling</p>
+      <h1>Cascading<br><em>Style Sheets</em></h1>
+      <p>CSS transforms raw HTML structure into visually beautiful, responsive interfaces. Master the box model, layout engines, and custom properties through interactive visualisers.</p>
+    </div>
+  </div>
+ 
+  <div class="content">
+ 
+    <!-- TOPIC 1: What is CSS -->
+    <div class="block fade-in">
+      <div class="topic-header">
+        <span class="topic-num">TOPIC 01</span>
+        <h2>What is CSS?</h2>
+      </div>
+      <div class="def-box">
+        <p class="def-label">Definition</p>
+        <p><strong>CSS (Cascading Style Sheets)</strong> is a style sheet language used to describe the presentation of HTML documents. "Cascading" refers to the priority scheme that determines which styles apply when multiple rules target the same element. CSS controls colour, typography, spacing, layout, animation, and responsive behaviour.</p>
+      </div>
+      <div class="code-wrap">
+        <div class="code-header"><div class="code-dots"><span class="cd-r"></span><span class="cd-y"></span><span class="cd-g"></span></div><span class="code-fname">anatomy of a CSS rule</span></div>
+        <div class="code-block"><span class="cm">/* selector  property    value */</span>
+<span class="fn">h1</span> {
+  <span class="at">color</span>:       <span class="str">steelblue</span>;    <span class="cm">/* text colour */</span>
+  <span class="at">font-size</span>:   <span class="num">2rem</span>;         <span class="cm">/* 2× root font size */</span>
+  <span class="at">margin-top</span>:  <span class="num">1.5rem</span>;       <span class="cm">/* space above element */</span>
+}
+ 
+<span class="cm">/* Class selector — used by many elements */</span>
+<span class="fn">.card</span> {
+  <span class="at">background</span>:  <span class="str">#fff</span>;
+  <span class="at">border</span>:      <span class="num">1px</span> <span class="str">solid</span> <span class="str">#e0e0e0</span>;
+  <span class="at">border-radius</span>: <span class="num">8px</span>;
+  <span class="at">padding</span>:     <span class="num">1.5rem</span>;
+}</div>
+      </div>
+    </div>
+ 
+    <!-- TOPIC 2: Box Model Interactive -->
+    <div class="block fade-in">
+      <div class="topic-header">
+        <span class="topic-num">TOPIC 02</span>
+        <h2>The Box Model — Interactive Visualiser</h2>
+      </div>
+      <div class="def-box">
+        <p class="def-label">Definition</p>
+        <p>Every HTML element is a rectangular <strong>box</strong> with four layers: the <strong>content</strong> area (text/images), <strong>padding</strong> (transparent space inside the border), the <strong>border</strong> (a line around the padding), and <strong>margin</strong> (transparent space outside the border that separates elements). Understanding this model is essential for precise layout control.</p>
+      </div>
+ 
+      <div class="bm-controls">
+        <div class="bm-ctrl">
+          <label>Margin: <span class="val" id="marginVal">20px</span></label>
+          <input type="range" min="0" max="50" value="20" id="marginSlider" oninput="updateBoxModel()">
+        </div>
+        <div class="bm-ctrl">
+          <label>Border: <span class="val" id="borderVal">8px</span></label>
+          <input type="range" min="0" max="30" value="8" id="borderSlider" oninput="updateBoxModel()">
+        </div>
+        <div class="bm-ctrl">
+          <label>Padding: <span class="val" id="paddingVal">16px</span></label>
+          <input type="range" min="0" max="50" value="16" id="paddingSlider" oninput="updateBoxModel()">
+        </div>
+      </div>
+ 
+      <div class="boxmodel-demo" id="boxModelDemo">
+        <div class="bm-margin" id="bmMargin" style="padding:20px">
+          <span class="bm-label">MARGIN</span>
+          <div class="bm-border" id="bmBorder" style="border-width:8px;padding:16px">
+            <span class="bm-label">BORDER</span>
+            <div class="bm-padding" style="padding:16px">
+              <span class="bm-label">PADDING</span>
+              <div class="bm-content">CONTENT<br>width × height</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+ 
+    <!-- TOPIC 3: Flexbox Playground -->
+    <div class="block fade-in">
+      <div class="topic-header">
+        <span class="topic-num">TOPIC 03</span>
+        <h2>Flexbox — Live Playground</h2>
+      </div>
+      <div class="def-box">
+        <p class="def-label">Definition</p>
+        <p><strong>Flexbox</strong> (Flexible Box Layout) is a one-dimensional layout model that allows items in a container to be aligned and distributed along a single axis (row or column). It solves common layout problems — centering elements, equal-height columns, distributing space — that were previously impossible with CSS floats.</p>
+      </div>
+      <p style="font-size:0.88rem;color:var(--ink2);margin-bottom:1rem;">Change the dropdown values below and watch the five boxes rearrange in real time.</p>
+ 
+      <div class="flex-playground">
+        <div class="flex-controls">
+          <div class="flex-ctrl-group">
+            <label>flex-direction</label>
+            <select id="fd" onchange="updateFlex()">
+              <option>row</option><option>column</option><option>row-reverse</option><option>column-reverse</option>
+            </select>
+          </div>
+          <div class="flex-ctrl-group">
+            <label>justify-content</label>
+            <select id="jc" onchange="updateFlex()">
+              <option>flex-start</option><option>center</option><option>flex-end</option><option>space-between</option><option>space-around</option><option>space-evenly</option>
+            </select>
+          </div>
+          <div class="flex-ctrl-group">
+            <label>align-items</label>
+            <select id="ai" onchange="updateFlex()">
+              <option>stretch</option><option>flex-start</option><option>center</option><option>flex-end</option>
+            </select>
+          </div>
+          <div class="flex-ctrl-group">
+            <label>gap</label>
+            <select id="gap" onchange="updateFlex()">
+              <option>8px</option><option>0px</option><option>16px</option><option>32px</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex-stage" id="flexStage">
+          <div class="flex-item">A</div>
+          <div class="flex-item">B</div>
+          <div class="flex-item" style="padding:24px 18px">C (tall)</div>
+          <div class="flex-item">D</div>
+          <div class="flex-item">E</div>
+        </div>
+      </div>
+      <div class="code-wrap">
+        <div class="code-header"><div class="code-dots"><span class="cd-r"></span><span class="cd-y"></span><span class="cd-g"></span></div><span class="code-fname">generated CSS</span></div>
+        <div class="code-block" id="flexCode"><span class="fn">.container</span> {
+  <span class="at">display</span>: <span class="str">flex</span>;
+  <span class="at">flex-direction</span>: <span class="str">row</span>;
+  <span class="at">justify-content</span>: <span class="str">flex-start</span>;
+  <span class="at">align-items</span>: <span class="str">stretch</span>;
+  <span class="at">gap</span>: <span class="str">8px</span>;
+}</div>
+      </div>
+    </div>
+ 
+    <!-- TOPIC 4: CSS Grid -->
+    <div class="block fade-in">
+      <div class="topic-header">
+        <span class="topic-num">TOPIC 04</span>
+        <h2>CSS Grid — Visual Layout Builder</h2>
+      </div>
+      <div class="def-box">
+        <p class="def-label">Definition</p>
+        <p><strong>CSS Grid</strong> is a two-dimensional layout system — it handles both rows and columns simultaneously. Unlike Flexbox (which works along one axis), Grid lets you precisely position items anywhere in a defined grid of tracks. It's ideal for page-level layouts and complex component arrangements.</p>
+      </div>
+ 
+      <div class="grid-demo">
+        <div class="grid-controls">
+          <div class="flex-ctrl-group">
+            <label>Columns</label>
+            <select id="gridCols" onchange="updateGrid()">
+              <option value="repeat(2,1fr)">2 equal</option>
+              <option value="repeat(3,1fr)" selected>3 equal</option>
+              <option value="repeat(4,1fr)">4 equal</option>
+              <option value="1fr 2fr">1fr + 2fr</option>
+              <option value="200px 1fr">200px + 1fr</option>
+              <option value="repeat(3,1fr)" >Masonry (3)</option>
+            </select>
+          </div>
+          <div class="flex-ctrl-group">
+            <label>Gap</label>
+            <select id="gridGap" onchange="updateGrid()">
+              <option>4px</option><option value="8px" selected>8px</option><option>16px</option><option>24px</option>
+            </select>
+          </div>
+          <div class="flex-ctrl-group">
+            <label>Cells</label>
+            <select id="gridCells" onchange="updateGrid()">
+              <option value="6">6</option><option value="9" selected>9</option><option value="12">12</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-stage">
+          <div class="grid-container" id="gridContainer"></div>
+        </div>
+      </div>
+    </div>
+ 
+    <!-- TOPIC 5: CSS Custom Properties -->
+    <div class="block fade-in">
+      <div class="topic-header">
+        <span class="topic-num">TOPIC 05</span>
+        <h2>CSS Custom Properties (Variables)</h2>
+      </div>
+      <div class="def-box">
+        <p class="def-label">Definition</p>
+        <p><strong>CSS custom properties</strong> (also called CSS variables) are defined with <code>--name: value</code> syntax inside a selector (usually <code>:root</code>) and referenced using <code>var(--name)</code>. Unlike Sass/LESS variables, they are live in the browser — changing them instantly updates every element that uses them, enabling dynamic theming.</p>
+      </div>
+      <p style="font-size:0.88rem;color:var(--ink2);margin-bottom:1rem;">Modify the variables below and watch the card update — exactly how this portfolio's dark/light toggle works.</p>
+ 
+      <div class="var-demo">
+        <div class="var-controls">
+          <div class="var-ctrl">
+            <label>--card-bg</label>
+            <input type="color" id="varBg" value="#1a1a2e" oninput="updateVarDemo()">
+          </div>
+          <div class="var-ctrl">
+            <label>--card-color</label>
+            <input type="color" id="varColor" value="#e8eaf0" oninput="updateVarDemo()">
+          </div>
+          <div class="var-ctrl">
+            <label>--card-accent</label>
+            <input type="color" id="varAccent" value="#5b8cff" oninput="updateVarDemo()">
+          </div>
+          <div class="var-ctrl">
+            <label>--border-radius</label>
+            <input type="range" id="varRadius" min="0" max="30" value="12" oninput="updateVarDemo()">
+            <span style="font-family:'Syne Mono',monospace;font-size:0.65rem;color:var(--accent)" id="radiusVal">12px</span>
+          </div>
+        </div>
+        <div class="var-stage">
+          <div id="varCard" style="background:#1a1a2e;border-radius:12px;border:1px solid rgba(255,255,255,0.1);padding:28px 40px">
+            <h3 style="color:#5b8cff;margin-bottom:0.4rem;font-family:'Fraunces',serif;font-weight:300">Themed Card</h3>
+            <p style="color:#e8eaf0;font-size:0.85rem">Background, text colour, accent, and border-radius<br>are all controlled by CSS variables.</p>
+          </div>
+        </div>
+      </div>
+ 
+      <div class="code-wrap">
+        <div class="code-header"><div class="code-dots"><span class="cd-r"></span><span class="cd-y"></span><span class="cd-g"></span></div><span class="code-fname">variables.css</span></div>
+        <div class="code-block" id="varCode"><span class="fn">:root</span> {
+  <span class="at">--card-bg</span>:      <span class="str">#1a1a2e</span>;
+  <span class="at">--card-color</span>:   <span class="str">#e8eaf0</span>;
+  <span class="at">--card-accent</span>:  <span class="str">#5b8cff</span>;
+  <span class="at">--border-radius</span>: <span class="num">12px</span>;
+}
+ 
+<span class="fn">.card</span> {
+  <span class="at">background</span>: <span class="fn">var</span>(<span class="at">--card-bg</span>);
+  <span class="at">color</span>:      <span class="fn">var</span>(<span class="at">--card-color</span>);
+  <span class="at">border-radius</span>: <span class="fn">var</span>(<span class="at">--border-radius</span>);
+}</div>
+      </div>
+    </div>
+ 
+    <!-- TOPIC 6: Specificity -->
+    <div class="block fade-in">
+      <div class="topic-header">
+        <span class="topic-num">TOPIC 06</span>
+        <h2>CSS Specificity — Calculator</h2>
+      </div>
+      <div class="def-box">
+        <p class="def-label">Definition</p>
+        <p><strong>Specificity</strong> is the algorithm browsers use to decide which CSS rule wins when multiple rules target the same element. It's calculated as three numbers: <strong>IDs</strong> (most powerful), <strong>Classes/attributes/pseudo-classes</strong>, and <strong>Elements/pseudo-elements</strong> (least powerful). A selector with one ID beats any number of classes.</p>
+      </div>
+      <div class="spec-calc">
+        <p style="font-size:0.82rem;color:var(--ink2);margin-bottom:0.8rem;">Type a CSS selector below to calculate its specificity score:</p>
+        <input type="text" class="spec-input" id="specInput" placeholder=".nav a.active:hover" value=".nav a.active:hover" oninput="calcSpecificity()">
+        <div class="spec-result" id="specResult">
+          <div class="spec-col"><span class="spec-num" id="sID">0</span><span class="spec-lbl">IDs</span></div>
+          <div class="spec-col"><span class="spec-num" id="sCLS">2</span><span class="spec-lbl">Classes</span></div>
+          <div class="spec-col"><span class="spec-num" id="sEL">1</span><span class="spec-lbl">Elements</span></div>
+          <div class="spec-score" id="sScore">0,2,1</div>
+        </div>
+      </div>
+    </div>
+ 
+  </div>
+ 
+  <nav class="page-nav">
+    <a href="html.html" class="pnav-btn"><span class="pn-dir">← Previous</span><span class="pn-label">HTML</span></a>
+    <a href="bootstrap.html" class="pnav-btn next"><span class="pn-dir">Next →</span><span class="pn-label">Bootstrap</span></a>
+  </nav>
+  <footer class="site-footer">
+    <div><p class="footer-name">Brijesh Gurung</p><p class="footer-meta">Full Stack ePortfolio</p></div>
+    <p class="footer-meta">Page 03 — CSS</p>
+  </footer>
+</div>
+ 
+<script>
+(function(){ var s=localStorage.getItem('theme')||'dark'; document.documentElement.setAttribute('data-theme',s); })();
+document.getElementById('themeToggle').addEventListener('click',function(){ var n=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark'; document.documentElement.setAttribute('data-theme',n); localStorage.setItem('theme',n); });
+var nav=document.getElementById('siteNav'),hb=document.getElementById('hamburger'),bd=document.getElementById('navBackdrop');
+hb.addEventListener('click',function(){ nav.classList.toggle('open'); bd.classList.toggle('open'); });
+bd.addEventListener('click',function(){ nav.classList.remove('open'); bd.classList.remove('open'); });
+var obs=new IntersectionObserver(function(e){ e.forEach(function(x){ if(x.isIntersecting) x.target.classList.add('visible'); }); },{threshold:0.08});
+document.querySelectorAll('.fade-in').forEach(function(el){ obs.observe(el); });
+ 
+// Box model
+function updateBoxModel(){
+  var m=document.getElementById('marginSlider').value;
+  var b=document.getElementById('borderSlider').value;
+  var p=document.getElementById('paddingSlider').value;
+  document.getElementById('marginVal').textContent=m+'px';
+  document.getElementById('borderVal').textContent=b+'px';
+  document.getElementById('paddingVal').textContent=p+'px';
+  document.getElementById('bmMargin').style.padding=m+'px';
+  document.getElementById('bmBorder').style.borderWidth=b+'px';
+  document.getElementById('bmBorder').style.padding=p+'px';
+}
+ 
+// Flex playground
+function updateFlex(){
+  var stage=document.getElementById('flexStage');
+  var fd=document.getElementById('fd').value;
+  var jc=document.getElementById('jc').value;
+  var ai=document.getElementById('ai').value;
+  var g=document.getElementById('gap').value;
+  stage.style.flexDirection=fd;
+  stage.style.justifyContent=jc;
+  stage.style.alignItems=ai;
+  stage.style.gap=g;
+  document.getElementById('flexCode').innerHTML=
+    '<span class="fn">.container</span> {\n'+
+    '  <span class="at">display</span>: <span class="str">flex</span>;\n'+
+    '  <span class="at">flex-direction</span>: <span class="str">'+fd+'</span>;\n'+
+    '  <span class="at">justify-content</span>: <span class="str">'+jc+'</span>;\n'+
+    '  <span class="at">align-items</span>: <span class="str">'+ai+'</span>;\n'+
+    '  <span class="at">gap</span>: <span class="str">'+g+'</span>;\n}';
+}
+ 
+// Grid
+function updateGrid(){
+  var cols=document.getElementById('gridCols').value;
+  var gap=document.getElementById('gridGap').value;
+  var n=parseInt(document.getElementById('gridCells').value);
+  var c=document.getElementById('gridContainer');
+  c.style.gridTemplateColumns=cols;
+  c.style.gap=gap;
+  c.innerHTML='';
+  for(var i=1;i<=n;i++){
+    var d=document.createElement('div');
+    d.className='grid-cell';
+    d.textContent='item '+i;
+    c.appendChild(d);
+  }
+}
+updateGrid();
+ 
+// CSS Variables demo
+function updateVarDemo(){
+  var bg=document.getElementById('varBg').value;
+  var color=document.getElementById('varColor').value;
+  var accent=document.getElementById('varAccent').value;
+  var radius=document.getElementById('varRadius').value;
+  document.getElementById('radiusVal').textContent=radius+'px';
+  var card=document.getElementById('varCard');
+  card.style.background=bg;
+  card.style.borderRadius=radius+'px';
+  card.querySelector('h3').style.color=accent;
+  card.querySelector('p').style.color=color;
+  document.getElementById('varCode').innerHTML=
+    '<span class="fn">:root</span> {\n'+
+    '  <span class="at">--card-bg</span>:      <span class="str">'+bg+'</span>;\n'+
+    '  <span class="at">--card-color</span>:   <span class="str">'+color+'</span>;\n'+
+    '  <span class="at">--card-accent</span>:  <span class="str">'+accent+'</span>;\n'+
+    '  <span class="at">--border-radius</span>: <span class="num">'+radius+'px</span>;\n}\n\n'+
+    '<span class="fn">.card</span> {\n'+
+    '  <span class="at">background</span>: <span class="fn">var</span>(<span class="at">--card-bg</span>);\n'+
+    '  <span class="at">color</span>:      <span class="fn">var</span>(<span class="at">--card-color</span>);\n'+
+    '  <span class="at">border-radius</span>: <span class="fn">var</span>(<span class="at">--border-radius</span>);\n}';
+}
+ 
+// Specificity calculator
+function calcSpecificity(){
+  var sel=document.getElementById('specInput').value;
+  var ids=(sel.match(/#[a-zA-Z]/g)||[]).length;
+  var classes=(sel.match(/\.[a-zA-Z]|:[a-zA-Z](?!:)|\[[^\]]+\]/g)||[]).length;
+  var elements=(sel.match(/(?:^|[ >+~])([a-zA-Z][a-zA-Z0-9]*)/g)||[]).length;
+  document.getElementById('sID').textContent=ids;
+  document.getElementById('sCLS').textContent=classes;
+  document.getElementById('sEL').textContent=elements;
+  document.getElementById('sScore').textContent=ids+','+classes+','+elements;
+}
+calcSpecificity();
+</script>
+</body>
+</html>

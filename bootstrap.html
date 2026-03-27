@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bootstrap — Brijesh Gurung ePortfolio</title>
+<link rel="stylesheet" href="shared.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+/* Override Bootstrap defaults inside demo frames */
+.bs-demo { background: #fff; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin: 1.2rem 0; }
+.bs-demo-bar { background: #f8f9fa; border-bottom: 1px solid #e9ecef; padding: 8px 14px; display: flex; align-items: center; gap: 8px; font-family:'Syne Mono',monospace; font-size:0.62rem; color:#999; }
+.bs-demo-body { padding: 1.4rem; }
+
+/* Grid visualiser */
+.grid-vis { display: grid; gap: 0.5rem; margin: 1rem 0; }
+.grid-vis-inner { display: flex; gap: 0.5rem; flex-wrap: nowrap; }
+.gv-col {
+  background: linear-gradient(135deg, rgba(91,140,255,0.3), rgba(0,229,160,0.2));
+  border: 1px solid rgba(91,140,255,0.3);
+  border-radius: 4px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--accent);
+  flex: 1;
+  transition: all 0.3s;
+}
+
+/* Breakpoint ruler */
+.bp-ruler {
+  position: relative;
+  height: 50px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin: 1.2rem 0;
+  overflow: hidden;
+}
+.bp-seg {
+  position: absolute;
+  top: 0; bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  border-right: 1px solid var(--border2);
+}
+.bp-seg:last-child { border-right: none; }
+.bp-current {
+  background: rgba(91,140,255,0.15);
+  border: 2px solid var(--accent) !important;
+}
+
+/* Component builder */
+.comp-builder {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 1.4rem 0;
+}
+.comp-tabs {
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+  padding: 0 1rem;
+  display: flex;
+  gap: 0;
+}
+.comp-tab {
+  padding: 10px 14px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+  white-space: nowrap;
+}
+.comp-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+.comp-body { padding: 0; }
+.comp-panel { display: none; }
+.comp-panel.active { display: grid; grid-template-columns: 1fr 1fr; }
+@media (max-width: 700px) { .comp-panel.active { grid-template-columns: 1fr; } }
+.comp-code { background: var(--code-bg); padding: 1.4rem; font-family:'Syne Mono',monospace; font-size:0.76rem; color:var(--code-txt); line-height:1.8; overflow-x:auto; white-space:pre; border-right: 1px solid var(--border); }
+.comp-preview { background: #fff; padding: 1.4rem; }
+
+/* Utility explorer */
+.util-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.8rem;
+  margin: 1.2rem 0;
+}
+.util-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+}
+.util-card h4 { font-size: 0.8rem; font-weight: 700; margin-bottom: 0.5rem; }
+.util-card .util-pills { display: flex; flex-wrap: wrap; gap: 4px; }
+.util-pill {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  background: var(--tag-bg);
+  border: 1px solid var(--border2);
+  padding: 2px 7px;
+  border-radius: 4px;
+  color: var(--accent);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.util-pill:hover { background: var(--glow); }
+
+/* Responsive resizer */
+.resizer-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.4rem;
+  margin: 1.4rem 0;
+}
+.resize-controls { display: flex; gap: 0.8rem; margin-bottom: 1rem; flex-wrap: wrap; }
+.resize-btn {
+  background: var(--tag-bg);
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  padding: 6px 14px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink2);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.resize-btn:hover, .resize-btn.active { background: var(--glow); border-color: var(--accent); color: var(--accent); }
+.resize-frame-wrap {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 0 auto;
+  transition: max-width 0.4s ease;
+}
+.resize-frame {
+  width: 100%;
+  height: 280px;
+  border: none;
+  background: white;
+}
+</style>
+</head>
+<body>
+
+<nav class="site-nav" id="siteNav">
+  <div class="nav-top">
+    <a href="index.html" class="nav-logo">Brijesh<span>.</span>Gurung</a>
+    <p class="nav-tagline">Full Stack ePortfolio</p>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html"><span class="nav-icon">⌂</span>Home</a></li>
+    <li><a href="fullstack.html"><span class="nav-icon">⬡</span>Full Stack</a></li>
+    <li><a href="html.html"><span class="nav-icon">◈</span>HTML</a></li>
+    <li><a href="css.html"><span class="nav-icon">◉</span>CSS</a></li>
+    <li><a href="bootstrap.html" class="active"><span class="nav-icon">⬟</span>Bootstrap</a></li>
+    <li><a href="javascript.html"><span class="nav-icon">◈</span>JavaScript</a></li>
+  </ul>
+  <div class="nav-bottom">
+    <span class="nav-status" style="display:none;"></span>
+    <button class="theme-toggle" id="themeToggle"><span class="icon-light">☀️</span><span class="icon-dark">🌙</span></button>
+  </div>
+</nav>
+<button class="nav-hamburger" id="hamburger">☰</button>
+<div class="nav-backdrop" id="navBackdrop"></div>
+
+<div class="main-wrap">
+
+  <div class="page-hero">
+    <div class="page-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1547658719-da2b51169166?w=1600&q=75')"></div>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <p class="page-label">04 — Framework</p>
+      <h1>Bootstrap<br><em>5 Framework</em></h1>
+      <p>The world's most popular CSS framework. Master the 12-column grid, responsive breakpoints, and ready-made components through live interactive demos.</p>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- TOPIC 1: What is Bootstrap -->
+    <div class="block fade-in">
+      <div class="topic-header">
+        <span class="topic-num">TOPIC 01</span>
+        <h2>What is Bootstrap?</h2>
+      </div>
+      <div class="def-box">
+        <p class="def-label">Definition</p>
+        <p><strong>Bootstrap</strong> is an open-source CSS and JavaScript framework that provides pre-built responsive grid systems, UI components (buttons, modals, navbars, cards), and utility classes. Instead of writing layout CSS from scratch, Bootstrap lets you compose interfaces using standardised class names — making development significantly faster.</p>
+      </div>
+      <div class="card-grid card-grid-3">
+        <div class="c-card"><span class="c-icon">📐</span><h3>Grid System</h3><p>12-column responsive grid using <code>col-*</code> classes. Columns automatically reflow at different screen widths.</p></div>
+        <div class="c-card"><span class="c-icon">🧩</span><h3>Components</h3><p>Pre-built, styled components: navbars, cards, modals, alerts, forms, carousels, and 40+ more.</p></div>
+        <div class="c-card"><span class="c-icon">⚡</span><h3>Utilities</h3><p>Single-purpose utility classes for margin, padding, colour, display, flexbox, and typography. No custom CSS needed.</p></div>
+      </div>
+    </div>
+
+    <!-- TOPIC 2: Grid System Interactive -->
+    <div class="block fade-in">
+      <div class="topic-header">
+        <span class="topic-num">TOPIC 02</span>
+        <h2>The 12-Column Grid — Live Builder</h2>
+      </div>
+      <div class="def-box">
+        <p class="def-label">Definition</p>
+        <p>Bootstrap's grid divides any row into <strong>12 equal columns</strong>. You assign each child element a column span with classes like <code>col-4</code> (4/12 = one-third). Responsive variants like <code>col-md-6</code> mean "span 6 columns on medium screens and above, but full width below."</p>
+      </div>
+      <p style="font-size:0.88rem;color:var(--ink2);margin-bottom:1rem;">Select a column layout to see it rendered live inside a Bootstrap row:</p>
+
+      <div class="demo-panel">
+        <div class="demo-panel-header"><div class="demo-dot"></div><span class="demo-label">Grid Playground</span></div>
+        <div class="demo-body">
+          <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-bottom:1.2rem;">
+            <button class="resize-btn active" onclick="setGrid([12],'col-12 → full width',this)">1 col</button>
+            <button class="resize-btn" onclick="setGrid([6,6],'col-6 + col-6',this)">2 equal</button>
+            <button class="resize-btn" onclick="setGrid([4,4,4],'col-4 × 3',this)">3 equal</button>
+            <button class="resize-btn" onclick="setGrid([3,3,3,3],'col-3 × 4',this)">4 equal</button>
+            <button class="resize-btn" onclick="setGrid([8,4],'col-8 + col-4',this)">8+4</button>
+            <button class="resize-btn" onclick="setGrid([4,8],'col-4 + col-8',this)">4+8</button>
+            <button class="resize-btn" onclick="setGrid([3,6,3],'col-3 + col-6 + col-3',this)">sidebar layout</button>
+          </div>
+          <div class="bs-demo">
+            <div class="bs-demo-bar"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span style="margin-left:8px">Bootstrap Grid Preview</span></div>
+            <div class="bs-demo-body">
+              <div class="container-fluid p-0">
+                <div class="row g-2" id="gridRow"></div>
+              </div>
+            </div>
+          </div>
+          <div class="code-wrap" style="margin-top:1rem;">
+            <div class="code-header"><div class="code-dots"><span class="cd-r"></span><span class="cd-y"></span><span class="cd-g"></span></div><span class="code-fname">generated HTML</span></div>
+            <div class="code-block" id="gridCode"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOPIC 3: Breakpoints -->
+    <div class="block fade-in">
+      <div class="topic-header">
+        <span class="topic-num">TOPIC 03</span>
+        <h2>Responsive Breakpoints</h2>
+      </div>
+      <div class="def-box">
+        <p class="def-label">Definition</p>
+        <p>Bootstrap 5 defines <strong>six breakpoints</strong> — screen width thresholds at which layouts can change. By stacking responsive class prefixes, you describe how a column should behave at every screen size without writing a single media query.</p>
+      </div>
+      <table class="cmp-table">
+        <thead><tr><th>Prefix</th><th>Name</th><th>Breakpoint</th><th>Typical Device</th></tr></thead>
+        <tbody>
+          <tr><td><code>col-</code> (no prefix)</td><td>Extra small</td><td>&lt; 576px</td><td>Small phones</td></tr>
+          <tr><td><code>col-sm-</code></td><td>Small</td><td>≥ 576px</td><td>Large phones</td></tr>
+          <tr><td><code>col-md-</code></td><td>Medium</td><td>≥ 768px</td><td>Tablets</td></tr>
+          <tr><td><code>col-lg-</code></td><td>Large</td><td>≥ 992px</td><td>Desktops</td></tr>
+          <tr><td><code>col-xl-</code></td><td>Extra large</td><td>≥ 1200px</td><td>Large desktops</td></tr>
+          <tr><td><code>col-xxl-</code></td><td>2× Extra large</td><td>≥ 1400px</td><td>Wide monitors</td></tr>
+        </tbody>
+      </table>
+      <div class="code-wrap">
+        <div class="code-header"><div class="code-dots"><span class="cd-r"></span><span class="cd-y"></span><span class="cd-g"></span></div><span class="code-fname">responsive-columns.html</span></div>
+        <div class="code-block"><span class="cm">&lt;!-- Full width on phones, 50% on tablets, 33% on desktops --&gt;</span>
+<span class="tag">&lt;div</span> <span class="at">class=</span><span class="str">"col-12 col-md-6 col-lg-4"</span><span class="tag">&gt;</span>Card<span class="tag">&lt;/div&gt;</span>
+
+<span class="cm">&lt;!-- Same widths for all three cards, responsive --&gt;</span>
+<span class="tag">&lt;div</span> <span class="at">class=</span><span class="str">"row g-3"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;div</span> <span class="at">class=</span><span class="str">"col-12 col-md-6 col-lg-4"</span><span class="tag">&gt;</span>...<span class="tag">&lt;/div&gt;</span>
+  <span class="tag">&lt;div</span> <span class="at">class=</span><span class="str">"col-12 col-md-6 col-lg-4"</span><span class="tag">&gt;</span>...<span class="tag">&lt;/div&gt;</span>
+  <span class="tag">&lt;div</span> <span class="at">class=</span><span class="str">"col-12 col-md-6 col-lg-4"</span><span class="tag">&gt;</span>...<span class="tag">&lt;/div&gt;</span>
+<span class="tag">&lt;/div&gt;</span></div>
+      </div>
+    </div>
+
+    <!-- TOPIC 4: Component Showcase -->
+    <div class="block fade-in">
+      <div class="topic-header">
+        <span class="topic-num">TOPIC 04</span>
+        <h2>Bootstrap Components — Tabbed Showcase</h2>
+      </div>
+      <div class="def-box">
+        <p class="def-label">Definition</p>
+        <p>Bootstrap <strong>components</strong> are pre-built, fully styled UI patterns: navigation bars, cards, alerts, buttons, modals, and more. Each component is activated by adding Bootstrap class names and, for interactive components, including the Bootstrap JavaScript bundle.</p>
+      </div>
+      <p style="font-size:0.88rem;color:var(--ink2);margin-bottom:1rem;">Click each tab to see the component code and its live preview side by side.</p>
+
+      <div class="comp-builder">
+        <div class="comp-tabs">
+          <div class="comp-tab active" onclick="showComp('btn',this)">Buttons</div>
+          <div class="comp-tab" onclick="showComp('card',this)">Card</div>
+          <div class="comp-tab" onclick="showComp('alert',this)">Alerts</div>
+          <div class="comp-tab" onclick="showComp('nav',this)">Navbar</div>
+          <div class="comp-tab" onclick="showComp('badge',this)">Badges</div>
+        </div>
+        <div class="comp-body">
+          <div class="comp-panel active" id="comp-btn">
+            <div class="comp-code">&lt;button class="btn btn-primary"&gt;Primary&lt;/button&gt;
+&lt;button class="btn btn-secondary"&gt;Secondary&lt;/button&gt;
+&lt;button class="btn btn-success"&gt;Success&lt;/button&gt;
+&lt;button class="btn btn-danger"&gt;Danger&lt;/button&gt;
+&lt;button class="btn btn-warning"&gt;Warning&lt;/button&gt;
+&lt;button class="btn btn-info"&gt;Info&lt;/button&gt;
+&lt;button class="btn btn-outline-primary"&gt;Outline&lt;/button&gt;
+&lt;button class="btn btn-sm btn-primary"&gt;Small&lt;/button&gt;
+&lt;button class="btn btn-lg btn-primary"&gt;Large&lt;/button&gt;</div>
+            <div class="comp-preview" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+              <button class="btn btn-primary btn-sm">Primary</button>
+              <button class="btn btn-secondary btn-sm">Secondary</button>
+              <button class="btn btn-success btn-sm">Success</button>
+              <button class="btn btn-danger btn-sm">Danger</button>
+              <button class="btn btn-warning btn-sm">Warning</button>
+              <button class="btn btn-info btn-sm text-white">Info</button>
+              <button class="btn btn-outline-primary btn-sm">Outline</button>
+              <button class="btn btn-sm btn-primary">Small</button>
+              <button class="btn btn-lg btn-primary">Large</button>
+            </div>
+          </div>
+          <div class="comp-panel" id="comp-card">
+            <div class="comp-code">&lt;div class="card" style="width: 18rem;"&gt;
+  &lt;div class="card-body"&gt;
+    &lt;h5 class="card-title"&gt;Card Title&lt;/h5&gt;
+    &lt;h6 class="card-subtitle text-muted"&gt;
+      Subtitle
+    &lt;/h6&gt;
+    &lt;p class="card-text"&gt;
+      Some quick text to build on the
+      card title and content.
+    &lt;/p&gt;
+    &lt;a href="#" class="btn btn-primary"&gt;
+      Go somewhere
+    &lt;/a&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</div>
+            <div class="comp-preview">
+              <div class="card" style="width:230px;font-size:14px;">
+                <div class="card-body">
+                  <h5 class="card-title">Card Title</h5>
+                  <h6 class="card-subtitle mb-2 text-muted">Card Subtitle</h6>
+                  <p class="card-text">Some quick text to build on the card title.</p>
+                  <a href="#" class="btn btn-primary btn-sm">Go somewhere</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="comp-panel" id="comp-alert">
+            <div class="comp-code">&lt;div class="alert alert-primary"&gt;
+  A primary alert — check it out!
+&lt;/div&gt;
+&lt;div class="alert alert-success"&gt;
+  Success! Action completed.
+&lt;/div&gt;
+&lt;div class="alert alert-danger"&gt;
+  Danger! Something went wrong.
+&lt;/div&gt;
+&lt;div class="alert alert-warning"&gt;
+  Warning — please review.
+&lt;/div&gt;</div>
+            <div class="comp-preview" style="font-size:13px;">
+              <div class="alert alert-primary p-2">A primary alert!</div>
+              <div class="alert alert-success p-2">Success!</div>
+              <div class="alert alert-danger p-2">Danger!</div>
+              <div class="alert alert-warning p-2">Warning!</div>
+            </div>
+          </div>
+          <div class="comp-panel" id="comp-nav">
+            <div class="comp-code">&lt;nav class="navbar navbar-expand-lg
+     navbar-dark bg-dark"&gt;
+  &lt;div class="container-fluid"&gt;
+    &lt;a class="navbar-brand" href="#"&gt;
+      Brand
+    &lt;/a&gt;
+    &lt;div class="navbar-nav"&gt;
+      &lt;a class="nav-link active"
+         href="#"&gt;Home&lt;/a&gt;
+      &lt;a class="nav-link" href="#"&gt;
+        About&lt;/a&gt;
+      &lt;a class="nav-link" href="#"&gt;
+        Contact&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;</div>
+            <div class="comp-preview p-0">
+              <nav class="navbar navbar-expand-lg navbar-dark bg-dark" style="font-size:13px;">
+                <div class="container-fluid">
+                  <a class="navbar-brand" href="#">Brand</a>
+                  <div class="navbar-nav flex-row gap-2">
+                    <a class="nav-link active" href="#">Home</a>
+                    <a class="nav-link" href="#">About</a>
+                    <a class="nav-link" href="#">Contact</a>
+                  </div>
+                </div>
+              </nav>
+            </div>
+          </div>
+          <div class="comp-panel" id="comp-badge">
+            <div class="comp-code">&lt;span class="badge bg-primary"&gt;New&lt;/span&gt;
+&lt;span class="badge bg-success"&gt;Active&lt;/span&gt;
+&lt;span class="badge bg-danger"&gt;Removed&lt;/span&gt;
+&lt;span class="badge bg-warning"&gt;Pending&lt;/span&gt;
+&lt;span class="badge rounded-pill
+  bg-primary"&gt;Pill Badge&lt;/span&gt;
+&lt;button class="btn btn-primary"&gt;
+  Inbox &lt;span class="badge
+    bg-danger"&gt;4&lt;/span&gt;
+&lt;/button&gt;</div>
+            <div class="comp-preview" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;">
+              <span class="badge bg-primary">New</span>
+              <span class="badge bg-success">Active</span>
+              <span class="badge bg-danger">Removed</span>
+              <span class="badge bg-warning text-dark">Pending</span>
+              <span class="badge rounded-pill bg-primary">Pill Badge</span>
+              <button class="btn btn-primary btn-sm">Inbox <span class="badge bg-danger">4</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOPIC 5: Utility Classes -->
+    <div class="block fade-in">
+      <div class="topic-header">
+        <span class="topic-num">TOPIC 05</span>
+        <h2>Utility Classes — The Building Blocks</h2>
+      </div>
+      <div class="def-box">
+        <p class="def-label">Definition</p>
+        <p>Bootstrap's <strong>utility classes</strong> are single-purpose CSS classes that apply exactly one style. For example, <code>mt-3</code> adds <code>margin-top: 1rem</code>, <code>text-center</code> centres text, <code>d-flex</code> sets display to flex. They allow rapid UI composition without writing custom CSS rules.</p>
+      </div>
+      <div class="util-grid">
+        <div class="util-card">
+          <h4>Spacing (margin/padding)</h4>
+          <div class="util-pills">
+            <span class="util-pill">m-0</span><span class="util-pill">m-1</span><span class="util-pill">mt-3</span><span class="util-pill">mb-4</span><span class="util-pill">mx-auto</span><span class="util-pill">p-2</span><span class="util-pill">px-4</span><span class="util-pill">py-3</span>
+          </div>
+        </div>
+        <div class="util-card">
+          <h4>Display & Visibility</h4>
+          <div class="util-pills">
+            <span class="util-pill">d-none</span><span class="util-pill">d-flex</span><span class="util-pill">d-block</span><span class="util-pill">d-grid</span><span class="util-pill">d-md-none</span><span class="util-pill">invisible</span><span class="util-pill">visible</span>
+          </div>
+        </div>
+        <div class="util-card">
+          <h4>Flexbox Utilities</h4>
+          <div class="util-pills">
+            <span class="util-pill">justify-content-center</span><span class="util-pill">align-items-center</span><span class="util-pill">flex-wrap</span><span class="util-pill">gap-2</span><span class="util-pill">flex-column</span>
+          </div>
+        </div>
+        <div class="util-card">
+          <h4>Typography</h4>
+          <div class="util-pills">
+            <span class="util-pill">text-center</span><span class="util-pill">fw-bold</span><span class="util-pill">fs-4</span><span class="util-pill">text-muted</span><span class="util-pill">text-uppercase</span><span class="util-pill">lh-lg</span>
+          </div>
+        </div>
+        <div class="util-card">
+          <h4>Colours & Background</h4>
+          <div class="util-pills">
+            <span class="util-pill">bg-primary</span><span class="util-pill">text-danger</span><span class="util-pill">bg-light</span><span class="util-pill">bg-dark</span><span class="util-pill">text-success</span>
+          </div>
+        </div>
+        <div class="util-card">
+          <h4>Border & Shadow</h4>
+          <div class="util-pills">
+            <span class="util-pill">border</span><span class="util-pill">rounded</span><span class="util-pill">rounded-pill</span><span class="util-pill">shadow</span><span class="util-pill">shadow-lg</span><span class="util-pill">border-primary</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOPIC 6: Responsive test -->
+    <div class="block fade-in">
+      <div class="topic-header">
+        <span class="topic-num">TOPIC 06</span>
+        <h2>Responsive Layout — Resize Simulator</h2>
+      </div>
+      <p style="font-size:0.88rem;color:var(--ink2);margin-bottom:1rem;">Click the device buttons to simulate how a Bootstrap page responds at different viewport widths.</p>
+      <div class="resizer-wrap">
+        <div class="resize-controls">
+          <button class="resize-btn" onclick="setWidth(375,'xs',this)">📱 375px</button>
+          <button class="resize-btn" onclick="setWidth(576,'sm',this)">📱 576px</button>
+          <button class="resize-btn" onclick="setWidth(768,'md',this)">📟 768px</button>
+          <button class="resize-btn" onclick="setWidth(992,'lg',this)">💻 992px</button>
+          <button class="resize-btn active" onclick="setWidth(9999,'xl',this)">🖥️ Full</button>
+        </div>
+        <div class="resize-frame-wrap" id="rfWrap">
+          <iframe class="resize-frame" id="rfFrame" srcdoc='<!DOCTYPE html><html><head><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><style>body{padding:12px;font-size:13px}</style></head><body><nav class="navbar navbar-expand-md navbar-dark bg-dark mb-3 px-3"><a class="navbar-brand" href="#">BS Demo</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#n"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="n"><ul class="navbar-nav"><li class="nav-item"><a class="nav-link active" href="#">Home</a></li><li class="nav-item"><a class="nav-link" href="#">About</a></li><li class="nav-item"><a class="nav-link" href="#">Contact</a></li></ul></div></nav><div class="row g-2"><div class="col-12 col-md-6 col-lg-4"><div class="card"><div class="card-body"><h6 class="card-title">Card One</h6><p class="card-text small">Full width → half → third</p></div></div></div><div class="col-12 col-md-6 col-lg-4"><div class="card"><div class="card-body"><h6 class="card-title">Card Two</h6><p class="card-text small">col-12 col-md-6 col-lg-4</p></div></div></div><div class="col-12 col-md-12 col-lg-4"><div class="card"><div class="card-body"><h6 class="card-title">Card Three</h6><p class="card-text small">Reflows at every breakpoint</p></div></div></div></div></body></html>'></iframe>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <nav class="page-nav">
+    <a href="css.html" class="pnav-btn"><span class="pn-dir">← Previous</span><span class="pn-label">CSS</span></a>
+    <a href="javascript.html" class="pnav-btn next"><span class="pn-dir">Next →</span><span class="pn-label">JavaScript</span></a>
+  </nav>
+  <footer class="site-footer">
+    <div><p class="footer-name">Brijesh Gurung</p><p class="footer-meta">Full Stack ePortfolio</p></div>
+    <p class="footer-meta">Page 04 — Bootstrap 5</p>
+  </footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+(function(){ var s=localStorage.getItem('theme')||'dark'; document.documentElement.setAttribute('data-theme',s); })();
+document.getElementById('themeToggle').addEventListener('click',function(){ var n=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark'; document.documentElement.setAttribute('data-theme',n); localStorage.setItem('theme',n); });
+var nav=document.getElementById('siteNav'),hb=document.getElementById('hamburger'),bd=document.getElementById('navBackdrop');
+hb.addEventListener('click',function(){ nav.classList.toggle('open'); bd.classList.toggle('open'); });
+bd.addEventListener('click',function(){ nav.classList.remove('open'); bd.classList.remove('open'); });
+var obs=new IntersectionObserver(function(e){ e.forEach(function(x){ if(x.isIntersecting) x.target.classList.add('visible'); }); },{threshold:0.08});
+document.querySelectorAll('.fade-in').forEach(function(el){ obs.observe(el); });
+
+// Grid builder
+function setGrid(cols, desc, btn){
+  document.querySelectorAll('.resize-btn').forEach(function(b){ if(b.parentElement === btn.parentElement) b.classList.remove('active'); });
+  btn.classList.add('active');
+  var row = document.getElementById('gridRow');
+  row.innerHTML='';
+  var colors=['#0d6efd','#6f42c1','#20c997','#fd7e14','#dc3545'];
+  cols.forEach(function(c,i){
+    var d=document.createElement('div');
+    d.className='col-'+c;
+    d.innerHTML='<div style="background:'+colors[i%colors.length]+';color:white;border-radius:4px;padding:12px 8px;text-align:center;font-family:monospace;font-size:12px;">col-'+c+'</div>';
+    row.appendChild(d);
+  });
+  var codeEl=document.getElementById('gridCode');
+  var lines=['<span class="tag">&lt;div</span> <span class="at">class=</span><span class="str">"row g-2"</span><span class="tag">&gt;</span>'];
+  cols.forEach(function(c){
+    lines.push('  <span class="tag">&lt;div</span> <span class="at">class=</span><span class="str">"col-'+c+'"</span><span class="tag">&gt;</span>...<span class="tag">&lt;/div&gt;</span>');
+  });
+  lines.push('<span class="tag">&lt;/div&gt;</span>');
+  codeEl.innerHTML=lines.join('\n');
+}
+setGrid([4,4,4],'3 equal', document.querySelector('.resize-btn.active'));
+
+// Component tabs
+function showComp(id, tab){
+  document.querySelectorAll('.comp-tab').forEach(function(t){ t.classList.remove('active'); });
+  document.querySelectorAll('.comp-panel').forEach(function(p){ p.classList.remove('active'); });
+  tab.classList.add('active');
+  document.getElementById('comp-'+id).classList.add('active');
+}
+
+// Resize simulator
+function setWidth(w, bp, btn){
+  document.querySelectorAll('.resize-btn').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+  var wrap=document.getElementById('rfWrap');
+  wrap.style.maxWidth = w >= 9999 ? '100%' : w+'px';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Full Stack Development — Brijesh Gurung</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+.stack-diagram {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 1.5rem 0;
+}
+.stack-layer {
+  padding: 1.2rem 1.8rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  cursor: default;
+  transition: transform 0.2s, border-color 0.2s;
+}
+.stack-layer:hover { transform: translateX(8px); border-color: var(--border2); }
+.stack-layer.fe { background: rgba(91,140,255,0.07); border-left: 3px solid var(--accent); }
+.stack-layer.be { background: rgba(0,229,160,0.06); border-left: 3px solid var(--accent3); }
+.stack-layer.db { background: rgba(255,107,107,0.06); border-left: 3px solid var(--accent2); }
+.layer-icon { font-size: 1.6rem; flex-shrink: 0; }
+.layer-info h3 { font-size: 0.9rem; font-weight: 700; margin-bottom: 2px; }
+.layer-info p { font-size: 0.82rem; color: var(--ink2); }
+.layer-tag {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  padding: 3px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.tag-fe { background: rgba(91,140,255,0.12); color: var(--accent); border: 1px solid rgba(91,140,255,0.2); }
+.tag-be { background: rgba(0,229,160,0.1); color: var(--accent3); border: 1px solid rgba(0,229,160,0.2); }
+.tag-db { background: rgba(255,107,107,0.1); color: var(--accent2); border: 1px solid rgba(255,107,107,0.2); }
+
+/* Request cycle flow */
+.flow {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin: 1.5rem 0;
+  flex-wrap: wrap;
+}
+.flow-step {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  text-align: center;
+  flex: 1;
+  min-width: 100px;
+}
+.flow-step .fs-icon { font-size: 1.2rem; display: block; margin-bottom: 4px; }
+.flow-step .fs-label { font-size: 0.72rem; font-weight: 700; display: block; }
+.flow-step .fs-sub { font-size: 0.65rem; color: var(--ink2); font-family: var(--font-mono); }
+.flow-arrow {
+  font-size: 1rem;
+  color: var(--accent);
+  padding: 0 6px;
+  flex-shrink: 0;
+}
+
+/* Interactive architecture demo */
+.arch-demo {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.8rem;
+  margin: 1.5rem 0;
+}
+.arch-demo h3 { font-size: 0.88rem; font-weight: 700; margin-bottom: 1.2rem; color: var(--ink); }
+.arch-inputs { display: flex; gap: 0.8rem; margin-bottom: 1rem; flex-wrap: wrap; }
+.arch-input {
+  flex: 1;
+  min-width: 160px;
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.arch-input:focus { border-color: var(--accent); }
+.arch-btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 6px;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.arch-btn:hover { background: #4070ee; }
+.arch-output {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem 1.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.8;
+  color: var(--code-txt);
+  min-height: 80px;
+  white-space: pre-wrap;
+}
+
+/* PHP simulation */
+.php-sim {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+@media (max-width: 700px) { .php-sim { grid-template-columns: 1fr; } }
+.php-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.php-panel-hdr {
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+  padding: 8px 14px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.php-panel-body { padding: 1.2rem; }
+.php-panel-body input, .php-panel-body select {
+  width: 100%;
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  padding: 7px 11px;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  color: var(--ink);
+  outline: none;
+  margin-bottom: 8px;
+  transition: border-color 0.2s;
+}
+.php-panel-body input:focus, .php-panel-body select:focus { border-color: var(--accent); }
+.php-panel-body label { font-size: 0.78rem; color: var(--ink2); display: block; margin-bottom: 3px; }
+.sim-result {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--code-txt);
+  line-height: 1.7;
+  margin-top: 8px;
+  white-space: pre-wrap;
+  min-height: 60px;
+}
+
+/* Timeline */
+.timeline { margin: 1.5rem 0; position: relative; padding-left: 2rem; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 6px; bottom: 6px;
+  width: 1px;
+  background: var(--border2);
+}
+.tl-item { position: relative; margin-bottom: 1.6rem; }
+.tl-item::before {
+  content: '';
+  position: absolute;
+  left: -2rem;
+  top: 6px;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  transform: translateX(-3.5px);
+}
+.tl-item h4 { font-size: 0.88rem; font-weight: 700; margin-bottom: 4px; }
+.tl-item p { font-size: 0.83rem; color: var(--ink2); line-height: 1.7; }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR NAV -->
+<nav class="site-nav" id="siteNav">
+  <div class="nav-top">
+    <a href="index.html" class="nav-logo">Brijesh<span>.</span>Gurung</a>
+    <p class="nav-tagline">Full Stack ePortfolio</p>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html"><span class="nav-icon">⌂</span>Home</a></li>
+    <li><a href="fullstack.html" class="active"><span class="nav-icon">⬡</span>Full Stack</a></li>
+    <li><a href="html.html"><span class="nav-icon">◈</span>HTML</a></li>
+    <li><a href="css.html"><span class="nav-icon">◉</span>CSS</a></li>
+    <li><a href="bootstrap.html"><span class="nav-icon">⬟</span>Bootstrap</a></li>
+    <li><a href="javascript.html"><span class="nav-icon">◈</span>JavaScript</a></li>
+  </ul>
+  <div class="nav-bottom">
+    <span class="nav-status" style="display:none;"></span>
+    <button class="theme-toggle" id="themeToggle"><span class="icon-light">☀️</span><span class="icon-dark">🌙</span></button>
+  </div>
+</nav>
+<button class="nav-hamburger" id="hamburger">☰</button>
+<div class="nav-backdrop" id="navBackdrop"></div>
+
+<div class="main-wrap">
+
+  <!-- HERO -->
+  <div class="page-hero">
+    <div class="page-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1600&q=75')"></div>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <p class="page-label">01 — Overview</p>
+      <h1>Full Stack<br><em>Development</em></h1>
+      <p>Understanding how the frontend, backend, and database work together to deliver a complete web experience — from the browser to the server to the data.</p>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- TOPIC 1: What is Full Stack -->
+    <div class="block fade-in">
+      <div class="topic-header">
+        <span class="topic-num">TOPIC 01</span>
+        <h2>What is Full Stack Development?</h2>
+      </div>
+      <div class="def-box">
+        <p class="def-label">Definition</p>
+        <p><strong>Full stack development</strong> refers to the practice of building both the <strong>frontend</strong> (what users see and interact with in their browser) and the <strong>backend</strong> (server-side logic, databases, APIs) of a web application. A full stack developer is proficient in every layer of the web stack.</p>
+      </div>
+      <p style="color:var(--ink2);font-size:0.9rem;line-height:1.85;margin-bottom:1.2rem;">The term "stack" refers to the collection of technologies stacked on top of each other — each layer depends on the one below it. Understanding all layers makes you a far more effective developer because you can trace a bug from the interface all the way down to the database query.</p>
+
+      <div class="stack-diagram">
+        <div class="stack-layer fe">
+          <span class="layer-icon">🖥️</span>
+          <div class="layer-info">
+            <h3>Frontend (Client Side)</h3>
+            <p>HTML, CSS, Bootstrap, JavaScript — everything the user sees and interacts with in their browser</p>
+          </div>
+          <span class="layer-tag tag-fe">Browser</span>
+        </div>
+        <div class="stack-layer be">
+          <span class="layer-icon">⚙️</span>
+          <div class="layer-info">
+            <h3>Backend (Server Side)</h3>
+            <p>PHP, Python — logic, authentication, data processing, and API responses</p>
+          </div>
+          <span class="layer-tag tag-be">Server</span>
+        </div>
+        <div class="stack-layer db">
+          <span class="layer-icon">🗄️</span>
+          <div class="layer-info">
+            <h3>Database Layer</h3>
+            <p>MySQL, PostgreSQL, MongoDB — persistent storage, querying, and data relationships</p>
+          </div>
+          <span class="layer-tag tag-db">Storage</span>
+        </div>
+      </div>
+      <div class="explain">
+        <strong>Think of it like a restaurant:</strong> the frontend is the dining room (what customers experience), the backend is the kitchen (where work happens), and the database is the pantry (where ingredients are stored). A full stack developer can work in all three areas.
+      </div>
+    </div>
+
+    <!-- TOPIC 2: The Request Lifecycle -->
+    <div class="block fade-in">
+      <div class="topic-header">
+        <span class="topic-num">TOPIC 02</span>
+        <h2>The HTTP Request Lifecycle</h2>
+      </div>
+      <div class="def-box">
+        <p class="def-label">Definition</p>
+        <p>The <strong>HTTP request lifecycle</strong> describes the journey of data from a user's browser to a web server and back. Every page load, form submit, or API call follows this same pattern — understanding it is fundamental to full stack work.</p>
+      </div>
+
+      <div class="flow">
+        <div class="flow-step">
+          <span class="fs-icon">👤</span>
+          <span class="fs-label">User</span>
+          <span class="fs-sub">Clicks link</span>
+        </div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-step">
+          <span class="fs-icon">🌐</span>
+          <span class="fs-label">Browser</span>
+          <span class="fs-sub">Sends HTTP GET</span>
+        </div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-step">
+          <span class="fs-icon">📡</span>
+          <span class="fs-label">DNS</span>
+          <span class="fs-sub">Resolves domain</span>
+        </div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-step">
+          <span class="fs-icon">⚙️</span>
+          <span class="fs-label">PHP Server</span>
+          <span class="fs-sub">Processes logic</span>
+        </div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-step">
+          <span class="fs-icon">🗄️</span>
+          <span class="fs-label">Database</span>
+          <span class="fs-sub">Returns data</span>
+        </div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-step">
+          <span class="fs-icon">📄</span>
+          <span class="fs-label">HTML Response</span>
+          <span class="fs-sub">Rendered by browser</span>
+        </div>
+      </div>
+
+      <div class="demo-panel">
+        <div class="demo-panel-header">
+          <div class="demo-dot"></div>
+          <span class="demo-label">Interactive Demo — Request Simulator</span>
+        </div>
+        <div class="demo-body">
+          <p style="font-size:0.85rem;color:var(--ink2);margin-bottom:1rem;">Simulate what happens when a browser makes a request to a PHP server. Enter a route and click send to trace the lifecycle.</p>
+          <div class="arch-inputs">
+            <input type="text" class="arch-input" id="routeInput" placeholder="/users/profile" value="/users/profile">
+            <select class="arch-input" id="methodInput" style="max-width:120px;">
+              <option>GET</option>
+              <option>POST</option>
+              <option>PUT</option>
+              <option>DELETE</option>
+            </select>
+            <button class="arch-btn" onclick="simulateRequest()">Send Request →</button>
+          </div>
+          <div class="arch-output" id="requestOutput">// Click "Send Request" to trace the HTTP lifecycle...</div>
+        </div>
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-header"><div class="code-dots"><span class="cd-r"></span><span class="cd-y"></span><span class="cd-g"></span></div><span class="code-fname">server.php — handling a GET request</span></div>
+        <div class="code-block"><span class="cm">// PHP receives the HTTP request</span>
+<span class="kw">if</span> (<span class="fn">$_SERVER</span>[<span class="str">'REQUEST_METHOD'</span>] === <span class="str">'GET'</span>) {
+  <span class="fn">$userId</span> = <span class="fn">$_GET</span>[<span class="str">'id'</span>] ?? <span class="num">1</span>;
+  
+  <span class="cm">// Query the database</span>
+  <span class="fn">$stmt</span> = <span class="fn">$pdo</span>-><span class="fn">prepare</span>(<span class="str">"SELECT * FROM users WHERE id = ?"</span>);
+  <span class="fn">$stmt</span>-><span class="fn">execute</span>([<span class="fn">$userId</span>]);
+  <span class="fn">$user</span> = <span class="fn">$stmt</span>-><span class="fn">fetch</span>();
+  
+  <span class="cm">// Send JSON response back to the browser</span>
+  <span class="fn">header</span>(<span class="str">'Content-Type: application/json'</span>);
+  <span class="kw">echo</span> <span class="fn">json_encode</span>(<span class="fn">$user</span>);
+}</div>
+      </div>
+    </div>
+
+    <!-- TOPIC 3: Frontend vs Backend comparison -->
+    <div class="block fade-in">
+      <div class="topic-header">
+        <span class="topic-num">TOPIC 03</span>
+        <h2>Frontend vs Backend: Key Differences</h2>
+      </div>
+      <table class="cmp-table">
+        <thead>
+          <tr><th>Aspect</th><th>Frontend</th><th>Backend (PHP)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Runs where?</td><td>In the user's browser</td><td>On the web server</td></tr>
+          <tr><td>Languages</td><td>HTML, CSS, JavaScript</td><td>PHP, Python, </td></tr>
+          <tr><td>User can see code?</td><td>Yes — via DevTools</td><td>No — hidden on server</td></tr>
+          <tr><td>Handles data?</td><td>Displays it</td><td>Stores, retrieves, validates</td></tr>
+          <tr><td>Security</td><td>Never trust alone</td><td>Primary security layer</td></tr>
+          <tr><td>Speed impact</td><td>Rendering, paint time</td><td>Query speed, logic time</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- TOPIC 4: PHP form processing demo -->
+    <div class="block fade-in">
+      <div class="topic-header">
+        <span class="topic-num">TOPIC 04</span>
+        <h2>PHP Form Processing — Live Simulation</h2>
+      </div>
+      <div class="def-box">
+        <p class="def-label">Definition</p>
+        <p><strong>Form processing</strong> in PHP is how user input from an HTML form is received, validated, and acted upon on the server. The browser sends form data via HTTP POST, and PHP reads it using the <code>$_POST</code> superglobal array.</p>
+      </div>
+      <p style="font-size:0.88rem;color:var(--ink2);margin-bottom:1rem;">This demo simulates what PHP would execute when processing a registration form. The "server output" panel shows what your PHP script would return.</p>
+
+      <div class="php-sim">
+        <div class="php-panel">
+          <div class="php-panel-hdr">🖥️ Browser — HTML Form Input</div>
+          <div class="php-panel-body">
+            <label>Username</label>
+            <input type="text" id="simUsername" placeholder="e.g. brijesh_g" value="brijesh_g">
+            <label>Email</label>
+            <input type="email" id="simEmail" placeholder="e.g. brijesh@email.com" value="brijesh@email.com">
+            <label>Password</label>
+            <input type="password" id="simPassword" placeholder="Enter password" value="secure123!">
+            <button class="arch-btn" style="width:100%;margin-top:4px;" onclick="simulatePhp()">Submit Form (POST) →</button>
+          </div>
+        </div>
+        <div class="php-panel">
+          <div class="php-panel-hdr">⚙️ Server — PHP Response</div>
+          <div class="php-panel-body">
+            <p style="font-size:0.78rem;color:var(--muted);margin-bottom:8px;">PHP would execute this on the server:</p>
+            <div class="sim-result" id="phpResult">// Waiting for form submission...</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-header"><div class="code-dots"><span class="cd-r"></span><span class="cd-y"></span><span class="cd-g"></span></div><span class="code-fname">register.php — server-side validation</span></div>
+        <div class="code-block"><span class="kw">if</span> (<span class="fn">$_SERVER</span>[<span class="str">'REQUEST_METHOD'</span>] === <span class="str">'POST'</span>) {
+  
+  <span class="cm">// Sanitize user input to prevent XSS</span>
+  <span class="fn">$username</span> = <span class="fn">htmlspecialchars</span>(<span class="fn">trim</span>(<span class="fn">$_POST</span>[<span class="str">'username'</span>]));
+  <span class="fn">$email</span>    = <span class="fn">filter_var</span>(<span class="fn">$_POST</span>[<span class="str">'email'</span>], <span class="at">FILTER_SANITIZE_EMAIL</span>);
+  <span class="fn">$password</span> = <span class="fn">$_POST</span>[<span class="str">'password'</span>];
+  
+  <span class="cm">// Server-side validation</span>
+  <span class="kw">if</span> (!<span class="fn">filter_var</span>(<span class="fn">$email</span>, <span class="at">FILTER_VALIDATE_EMAIL</span>)) {
+    <span class="kw">die</span>(<span class="str">"Invalid email address"</span>);
+  }
+  
+  <span class="cm">// Hash the password — NEVER store plain text</span>
+  <span class="fn">$hashed</span> = <span class="fn">password_hash</span>(<span class="fn">$password</span>, <span class="at">PASSWORD_BCRYPT</span>);
+  
+  <span class="cm">// Insert into database</span>
+  <span class="fn">$stmt</span> = <span class="fn">$pdo</span>-><span class="fn">prepare</span>(
+    <span class="str">"INSERT INTO users (username, email, password) VALUES (?, ?, ?)"</span>
+  );
+  <span class="fn">$stmt</span>-><span class="fn">execute</span>([<span class="fn">$username</span>, <span class="fn">$email</span>, <span class="fn">$hashed</span>]);
+  
+  <span class="kw">echo</span> <span class="fn">json_encode</span>([<span class="str">'status'</span> => <span class="str">'success'</span>, <span class="str">'message'</span> => <span class="str">'User registered!'</span>]);
+}</div>
+      </div>
+    </div>
+
+    <!-- TOPIC 5: Tech Stacks -->
+    <div class="block fade-in">
+      <div class="topic-header">
+        <span class="topic-num">TOPIC 05</span>
+        <h2>Popular Full Stack Technologies</h2>
+      </div>
+      <div class="card-grid card-grid-3">
+        <div class="c-card">
+          <span class="c-icon">🐘</span>
+          <h3>LAMP Stack</h3>
+          <p><strong>L</strong>inux · <strong>A</strong>pache · <strong>M</strong>ySQL · <strong>P</strong>HP. The classic server-side stack powering millions of WordPress and e-commerce sites worldwide.</p>
+        </div>
+        <div class="c-card">
+          <span class="c-icon">🟢</span>
+          <h3>MERN Stack</h3>
+          <p><strong>M</strong>ongoDB · <strong>E</strong>xpress · <strong>R</strong>eact · <strong>N</strong>ode.js. All-JavaScript modern stack used by startups and tech companies for fast SPAs.</p>
+        </div>
+        <div class="c-card">
+          <span class="c-icon">🐍</span>
+          <h3>Django Stack</h3>
+          <p>Python · Django · PostgreSQL · React. Popular in data science and AI products. Django's ORM makes database management elegant.</p>
+        </div>
+      </div>
+      <div class="note">
+        <strong>What we use in this course:</strong> PHP for backend logic with MySQL for storage, HTML/CSS/JavaScript/Bootstrap for the frontend. This is the LAMP pattern — the most widely deployed stack in the world.
+      </div>
+    </div>
+
+    <!-- TOPIC 6: Client-Server architecture -->
+    <div class="block fade-in">
+      <div class="topic-header">
+        <span class="topic-num">TOPIC 06</span>
+        <h2>Client-Server Architecture</h2>
+      </div>
+      <div class="def-box">
+        <p class="def-label">Definition</p>
+        <p>The <strong>client-server model</strong> is the fundamental architecture of the web. A <strong>client</strong> (the browser) requests resources, and a <strong>server</strong> (running PHP/Apache) responds. All web communication follows this pattern.</p>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <h4>1. Client Makes Request</h4>
+          <p>The browser sends an HTTP request to the server's IP address. The request includes the method (GET, POST), headers (cookies, auth tokens), and optionally a body (form data, JSON).</p>
+        </div>
+        <div class="tl-item">
+          <h4>2. Server Processes Logic</h4>
+          <p>PHP receives the request, runs business logic — authentication checks, data validation, database queries — and prepares a response.</p>
+        </div>
+        <div class="tl-item">
+          <h4>3. Database Interaction</h4>
+          <p>If data is needed, PHP uses PDO or MySQLi to query MySQL. The result set is returned as PHP arrays ready to be formatted.</p>
+        </div>
+        <div class="tl-item">
+          <h4>4. Response Returned</h4>
+          <p>PHP outputs HTML (for traditional pages) or JSON (for APIs). The browser parses the response and renders the page or updates the DOM via JavaScript.</p>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end .content -->
+
+  <!-- PAGE NAV -->
+  <nav class="page-nav">
+    <a href="index.html" class="pnav-btn">
+      <span class="pn-dir">← Previous</span>
+      <span class="pn-label">Home</span>
+    </a>
+    <a href="html.html" class="pnav-btn next">
+      <span class="pn-dir">Next →</span>
+      <span class="pn-label">HTML</span>
+    </a>
+  </nav>
+
+  <footer class="site-footer">
+    <div><p class="footer-name">Brijesh Gurung</p><p class="footer-meta">Full Stack Development · ePortfolio</p></div>
+    <p class="footer-meta">Page 01 — Full Stack Overview</p>
+  </footer>
+
+</div>
+
+<script>
+(function(){ var s=localStorage.getItem('theme')||'dark'; document.documentElement.setAttribute('data-theme',s); })();
+document.getElementById('themeToggle').addEventListener('click',function(){ var n=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark'; document.documentElement.setAttribute('data-theme',n); localStorage.setItem('theme',n); });
+var nav=document.getElementById('siteNav'),hb=document.getElementById('hamburger'),bd=document.getElementById('navBackdrop');
+hb.addEventListener('click',function(){ nav.classList.toggle('open'); bd.classList.toggle('open'); });
+bd.addEventListener('click',function(){ nav.classList.remove('open'); bd.classList.remove('open'); });
+var obs=new IntersectionObserver(function(e){ e.forEach(function(x){ if(x.isIntersecting) x.target.classList.add('visible'); }); },{threshold:0.08});
+document.querySelectorAll('.fade-in').forEach(function(el){ obs.observe(el); });
+
+function simulateRequest(){
+  var route = document.getElementById('routeInput').value || '/index';
+  var method = document.getElementById('methodInput').value;
+  var output = document.getElementById('requestOutput');
+  var steps = [
+    '> Browser sends ' + method + ' https://mysite.com' + route,
+    '> DNS resolves "mysite.com" → 192.168.1.1',
+    '> TCP connection established (3-way handshake)',
+    '> HTTP ' + method + ' request received by Apache',
+    '> PHP processes: require("' + route.split('/').pop() + '.php")',
+    method === 'GET' ? '> Reading data from MySQL...' : '> Writing data to MySQL...',
+    '> MySQL query executed in 0.003s',
+    '> PHP builds response body',
+    '> HTTP 200 OK sent with Content-Type: text/html',
+    '> Browser parses HTML → builds DOM → renders page ✓'
+  ];
+  output.textContent = '';
+  var i = 0;
+  var timer = setInterval(function(){
+    if(i < steps.length){
+      output.textContent += steps[i] + '\n';
+      i++;
+    } else { clearInterval(timer); }
+  }, 250);
+}
+
+function simulatePhp(){
+  var username = document.getElementById('simUsername').value.trim();
+  var email = document.getElementById('simEmail').value.trim();
+  var password = document.getElementById('simPassword').value;
+  var result = document.getElementById('phpResult');
+  var lines = [];
+  lines.push('// PHP receiving POST request...');
+  lines.push('$username = htmlspecialchars("' + username + '");');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    lines.push('// ❌ filter_var(email, FILTER_VALIDATE_EMAIL) = FALSE');
+    lines.push('die("Invalid email address");');
+    result.textContent = lines.join('\n');
+    result.style.color = '#ff6b6b';
+    return;
+  }
+  result.style.color = '';
+  lines.push('$email = "' + email + '"; // ✓ valid email');
+  if(password.length < 8){
+    lines.push('// ❌ Password too short (min 8 chars)');
+    lines.push('die("Password must be at least 8 characters");');
+    result.textContent = lines.join('\n');
+    result.style.color = '#ff6b6b';
+    return;
+  }
+  var fakeHash = '$2y$10$' + btoa(password).substring(0,22) + '...';
+  lines.push('$hashed = password_hash("***", PASSWORD_BCRYPT);');
+  lines.push('// Hash: ' + fakeHash);
+  lines.push('');
+  lines.push('// INSERT INTO users (username, email, password)');
+  lines.push('// VALUES ("' + username + '", "' + email + '", "' + fakeHash + '")');
+  lines.push('');
+  lines.push('// ✅ {"status":"success","message":"User registered!"}');
+  result.textContent = lines.join('\n');
+  result.style.color = '#7dd3a8';
+}
+</script>
+</body>
+</html>
